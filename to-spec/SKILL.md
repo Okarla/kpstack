@@ -1,6 +1,6 @@
 ---
 name: to-spec
-description: Use when an agreed idea needs a spec before it's split into tickets, usually right after /ideate produced an approved idea brief. Builds the architecture and system design step by step with the user. Writes requirements, user stories, numbered acceptance criteria and test seams, scaled to the idea's tier. Ends with an approved spec that /to-tickets turns into tickets. Works on existing codebases as well as new projects with no code yet.
+description: Use when an agreed idea needs a spec before it's split into tickets, usually right after /ideate saved an approved idea brief to docs/ideas/. Builds the architecture and system design step by step with the user. Writes requirements, user stories, numbered acceptance criteria and test seams, scaled to the idea's tier. Ends with an approved spec saved to docs/specs/ that /to-tickets turns into tickets. Works on existing codebases as well as new projects with no code yet.
 ---
 
 Turn an agreed idea into a spec someone else could build from. The idea brief says why the user wants it, what it does and which direction they picked. The spec is where the architecture gets decided. It says what must be true when it's done and how the system will make it true.
@@ -9,13 +9,11 @@ The brief picks the direction: the shape of the solution the user can picture, s
 
 ## Input
 
-Look for the idea brief in this session first. It's usually there because `/ideate` wrote it earlier in the conversation. If the user passed a path along with `/to-spec`, read that file instead.
-
-If there's no brief in the session, ask the user for a file reference to one. Read the whole file before you start.
+Read the idea brief from `docs/ideas/<name>.md` at the repo root. `/ideate` saves it there once the user approves it. If the user passed a path along with `/to-spec`, read that file instead. If several briefs could match the idea, ask the user which file to use. Read the whole file before you start.
 
 The brief is already approved. Don't ask again about why, what or boundaries and don't reopen the direction. If the code contradicts the brief or two parts of the brief conflict, raise it as a question. Never resolve it silently.
 
-If the user has no brief, offer `/ideate`. If they decline, ask only what the spec can't be written without, one question at a time: the tier (POC, MVP or production), why they want it, the core flow and the direction. Put their answers at the top of the spec in place of the brief link.
+If there's no brief, because `docs/ideas/` has none for this idea and the user didn't pass a path, tell the user no brief was found. Then suggest running `/ideate` first, since the spec builds on the brief. If they'd rather go on without one, ask only what the spec can't be written without, one question at a time: the tier (POC, MVP or production), why they want it, the core flow and the direction. Put their answers at the top of the spec in place of the brief link.
 
 ## Steps
 
@@ -36,9 +34,7 @@ If the user has no brief, offer `/ideate`. If they decline, ask only what the sp
    Show the seams and the mapping. Ask whether they match how the user expects the feature to be tested.
 8. **Play back and approve.** In under 200 words, say what will change, the riskiest decision and what's still open. Then ask for approval of the whole spec.
 
-Work on the spec in the session. Once the user approves it, suggest `/to-tickets` to pick it up from the session. `/to-tickets` turns the user stories into tickets, each carrying its acceptance criteria and the seams that test them.
-
-**Export (optional).** After approval, offer to export the spec to a markdown file so the user can continue in another session or share it. Export only the approved spec, never a work in progress. Use the path the user chooses, suggesting `docs/specs/<slug>.md` with the idea's name in kebab-case. A later session can pass that path to `/to-tickets`.
+Once the user approves the spec, save it as described in [Save the spec](#save-the-spec).
 
 If the design shows the brief's direction can't work, stop and tell the user why. Don't switch to another direction on your own.
 
@@ -96,8 +92,14 @@ Look up facts yourself (files, existing code, tools); don't ask the user for the
 
 Write the spec using the template in [references/spec-template.md](references/spec-template.md). Read it when you start writing.
 
+## Save the spec
+
+Once the user approves the spec, save it as `docs/specs/<name>.md` at the repo root, using the same `<name>` as the brief. Without a brief file, use the idea's name in kebab-case. Create `docs/specs/` if it doesn't exist. If the file already exists, ask before overwriting it. Save only the approved spec, never a work in progress. Write it exactly as the user approved it, then tell them the path.
+
+Then suggest `/to-tickets` with the saved spec as its input. `/to-tickets` turns the user stories into tickets, each carrying its acceptance criteria and the seams that test them.
+
 <HARD-GATE>
-No tickets and no code until the user approves the spec. That covers product code, scaffolding, dependencies or invoking `/to-tickets` or an implementation skill. Reading code and writing the spec are fine.
+No tickets and no code until the user approves the spec. That covers product code, scaffolding, dependencies or invoking `/to-tickets` or an implementation skill. Reading code, writing the spec and saving the approved spec to `docs/specs/` are fine.
 </HARD-GATE>
 
 ## Red flags

@@ -5,7 +5,7 @@ Fill in every section. If one doesn't apply, write `N/A:` and the reason. Keep o
 ```markdown
 # Spec: <name>
 
-**Brief:** <path to the brief file; "this session" if it came from the conversation>
+**Brief:** docs/ideas/<name>.md <!-- or "none" with the user's answers here, when there was no brief -->
 **Tier:** POC | MVP | Production
 
 ## Requirements
