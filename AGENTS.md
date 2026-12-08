@@ -26,8 +26,10 @@ step's description directly and say which skill was missing.
 ## Build
 
 4. **Isolate.** `/isolate` before any repository edit: a new worktree and
-   branch from `origin/main`, after checking open PRs for overlap. Keep a
-   worktree already assigned to this task. Never build on `main`.
+   branch from `origin/main`, after checking open PRs for overlap. Put the
+   worktree at `.worktrees/<topic>` inside the repo (gitignored) so the IDE
+   shows every branch. Keep a worktree already assigned to this task. Never
+   build on `main`.
 5. **Build.** `/tdd` for behavior changes. `/codebase-design` when choosing
    module boundaries or interfaces. The project's existing architecture wins.
 6. **Prove.** `/prove` for changed runtime behavior: capture the failure
