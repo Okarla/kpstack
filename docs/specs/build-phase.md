@@ -72,7 +72,7 @@
 - **AC-31:** It prints the PR URL. Must not merge.
 
 **`/cleanup`**
-- **AC-32:** It removes a worktree and its branch only when all hold: the branch has commits made in it (its reflog has more than the creation entry); the branch is in `origin/main` or its PR is merged or closed; no uncommitted or untracked changes; no unpushed commits, unless its PR is merged and the branch tip is the PR's merged head (a squash merge leaves those commits off `origin`); no process has its working directory inside it.
+- **AC-32:** It removes a worktree and its branch only when all hold: the branch has commits made in it (its reflog has more than the creation entry); the branch is in `origin/main` or its PR is merged or closed; no uncommitted, untracked or ignored files other than recreatable dependency and build folders (an ignored `.env` counts); no unpushed commits, unless its PR is merged and the branch tip is the PR's merged head (a squash merge leaves those commits off `origin`); no process has its working directory inside it.
 - **AC-33:** It reports every worktree it kept with the check that failed, and lists worktrees with no PR and no recent commits as idle.
 - **AC-34:** Must not remove the main checkout or the worktree the session runs in.
 
