@@ -12,17 +12,17 @@ A change can pass one axis and fail the other, so each axis gets its own reviewe
 
 ## Input
 
-- **Base:** the branch, commit or tag to compare against. Without one, use the base in the evidence log header (`.artifacts/<slug>/evidence.md`, where `<slug>` is the worktree's folder name), and without a log, `origin/main`.
+- **Base:** the branch, commit or tag to compare against. Without one, use the branch named on the `Base:` line of the evidence log header (`.artifacts/<slug>/evidence.md`, where `<slug>` is the worktree's folder name), not the commit recorded beside it. Without a log, use `main`.
 - **Spec source**, optional: a ticket path, a spec path or an issue number. `/review-loop` passes the ticket.
 
 ## Steps
 
-1. **Pin the diff.** For a remote branch, run `git fetch origin <branch>` and compare against `origin/<branch>`. Confirm the base resolves with `git rev-parse <base>`. The diff is `git diff <base>...HEAD`, plus uncommitted changes (`git diff HEAD`) and new files (`git ls-files --others --exclude-standard`) when the working tree isn't clean. List the commits with `git log --oneline <base>..HEAD`. Stop and report if the base doesn't resolve or the diff is empty.
+1. **Pin the diff.** A branch base always compares against its remote copy, since local branches go stale: for a branch `<b>` or `origin/<b>`, run `git fetch origin <b>` and use `origin/<b>` as `<base>`. For example, `main` becomes `origin/main`. Use a commit or tag as given. Confirm the base resolves with `git rev-parse <base>`. The diff is `git diff <base>...HEAD`, plus uncommitted changes (`git diff HEAD`) and new files (`git ls-files --others --exclude-standard`) when the working tree isn't clean. List the commits with `git log --oneline <base>..HEAD`. Stop and report if the base doesn't resolve or the diff is empty.
 2. **Find the spec.** Take the first source that exists:
    1. the spec source the caller passed
    2. the `Ticket:` line in the evidence log header
    3. a `Ticket: <path>` or `Closes #<n>` line in the commit messages, or in the body of the branch's PR (`gh pr view --json body`)
-   4. a ticket under `docs/tickets/` or a spec under `docs/specs/` whose name matches the branch's slug
+   4. a file under `docs/tickets/` or `docs/specs/`, in any subfolder, whose name contains the branch's slug, the part after `<type>/`
 
    Read a ticket file whole. Read an issue with `gh issue view <n> --comments`. Then read the spec the ticket links. If none of these exist, ask the user. If they say there is no spec, the Spec review reports "no spec" and only the Standards review runs.
 3. **Find the standards.** List every file that says how code in this repo is written: `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`, style guides, `CONTEXT.md` and decisions in `docs/adr/`. Note the linters and formatters configured in the repo; the review skips what they enforce.
