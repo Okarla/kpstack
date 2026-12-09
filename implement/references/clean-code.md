@@ -7,7 +7,7 @@ A rule in the repo's own standards files wins over this list when the two disagr
 ## Remove what doesn't earn its place
 
 - **Comments that restate the code.** Keep a comment only when it says why, and match how nearby code is commented.
-- **Defensive code on trusted paths.** A null check, try/catch or fallback for a case the caller already rules out hides the real contract. Keep checks at boundaries: user input, files, the network.
+- **Defensive code on trusted paths.** A null check, try/catch or fallback for a case the caller already rules out hides the real contract. Remove one only when the types or the tests show the case can't happen. Keep checks at boundaries: user input, files, the network.
 - **Casts that silence the type checker.** A cast to `any` or `unknown`, or an optional parameter added to make an error go away, hides the type the code actually needs. Fix the type instead.
 - **Pass-through wrappers.** A helper or layer that only forwards a call adds a name to learn and buys nothing. Call the thing directly.
 
@@ -22,7 +22,7 @@ A rule in the repo's own standards files wins over this list when the two disagr
 
 - **A near-copy of an existing helper.** Search the codebase for one before writing it, and reuse it.
 - **Logic in the wrong layer.** Feature logic in a shared module, or an implementation detail leaking through an API, goes in the module that owns it.
-- **A file past 1,000 lines.** If this change takes a file from under 1,000 lines to over it, stop and ask whether to split out a focused module, as in [Stay in scope](#stay-in-scope).
+- **A file past 1,000 lines.** If this change takes a file you write by hand (not a generated file or lockfile) from under 1,000 lines to over it, stop and ask whether to split out a focused module, as in [Stay in scope](#stay-in-scope).
 
 ## Stay in scope
 
@@ -33,4 +33,4 @@ Simplify only the code the ticket touches, inside the files the approved plan na
 
 ## Credits
 
-Adapted from two MIT-licensed skills in [cursor/plugins](https://github.com/cursor/plugins): `deslop` and `thermo-nuclear-code-quality-review`. The baseline check in `/implement` step 3 follows the passing-baseline method of `migrate-oxlint-config` in [cloudflare/oxlint-config](https://github.com/cloudflare/oxlint-config) (Apache-2.0).
+Adapted from two MIT-licensed skills in [cursor/plugins](https://github.com/cursor/plugins): `deslop` and `thermo-nuclear-code-quality-review`. The baseline check in `/implement` follows the passing-baseline method of `migrate-oxlint-config` in [cloudflare/oxlint-config](https://github.com/cloudflare/oxlint-config) (Apache-2.0).
