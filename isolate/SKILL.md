@@ -1,6 +1,6 @@
 ---
 name: isolate
-description: Use before the first edit of any repository change (feature, fix, docs, ticket) to put the work in its own git worktree and branch from origin/main, or to confirm the worktree already assigned to this task.
+description: Use before the first edit of any repository change to put the work in its own git worktree and branch from origin/main, or to confirm the worktree already assigned to this task.
 ---
 
 Give each editing task its own worktree and branch, so the work never lands on `main` or mixes with another task. `/isolate` sets up git and stops: it writes no code. The worktree is **ready** when `git branch --show-current` inside it prints the task's branch.
@@ -14,7 +14,7 @@ Give each editing task its own worktree and branch, so the work never lands on `
 
 Stop at the first step that fails, and report the command and its error. The one exception is `gh` (steps 3 and 8): when it fails, the report says what couldn't be checked and the steps carry on. Edit no file until step 6 passes.
 
-1. **Check for existing isolation.** Work out the task's branch name with step 4's rules, then run `git rev-parse --path-format=absolute --git-dir --git-common-dir` and `git branch --show-current`. The session is in a **linked worktree** when the two paths differ. If it's in a linked worktree whose branch is exactly the task's branch, or the user says this worktree is for this task, keep it: skip to step 7 and report that you reused it. Any other linked worktree belongs to another task: leave it as it is and work from the main checkout, the first path in `git worktree list`.
+1. **Check for existing isolation.** Work out the task's `<type>/<slug>` with step 4's type and slug rules, without the suffix check, then run `git rev-parse --path-format=absolute --git-dir --git-common-dir` and `git branch --show-current`. The session is in a **linked worktree** when the two paths differ. If it's in a linked worktree whose branch is exactly the task's branch, or the user says this worktree is for this task, keep it: skip to step 7 and report that you reused it. Any other linked worktree belongs to another task: leave it as it is and work from the main checkout, the first path in `git worktree list`.
 2. **Sync.** `git fetch origin --prune`.
 3. **Check for overlap.** Run `gh pr list` and, for each open PR, `gh pr diff <n> --name-only`. Compare the files against the areas the task or ticket names. For each overlap, read that PR's diff for those files. Ask the user only when the changes conflict in behavior, the task depends on that PR's unfinished work, or ownership is unclear; otherwise list the overlap in the report and carry on. If `gh` fails, for example because it isn't installed or the remote isn't on GitHub, note in the report that the overlap check couldn't run.
 4. **Name it.** Pick:
