@@ -13,25 +13,25 @@ A change can pass one axis and fail the other, so each axis gets its own reviewe
 ## Input
 
 - **Base:** the branch, commit or tag to compare against. Without one, use the branch named on the `Base:` line of the evidence log header (`.artifacts/<slug>/evidence.md`, where `<slug>` is the worktree's folder name), not the commit recorded beside it. Without a log, use `main`.
-- **Spec source**, optional: a ticket path, a spec path or an issue number. `/review-loop` passes the ticket.
+- **Spec source**, optional: a ticket path, a spec path, an issue number, or "no spec". `/review-loop` passes the ticket, or "no spec" when the task has none.
 
 ## Steps
 
-1. **Pin the diff.** A branch base always compares against its remote copy, since local branches go stale: for a branch `<b>` or `origin/<b>`, run `git fetch origin <b>` and use `origin/<b>` as `<base>`. For example, `main` becomes `origin/main`. Use a commit or tag as given. Confirm the base resolves with `git rev-parse <base>`. The diff is `git diff <base>...HEAD`, plus uncommitted changes (`git diff HEAD`) and new files (`git ls-files --others --exclude-standard`) when the working tree isn't clean. List the commits with `git log --oneline <base>..HEAD`. Stop and report if the base doesn't resolve or the diff is empty.
+1. **Pin the diff.** A branch base always compares against its remote copy, since local branches go stale: for a branch `<b>` or `origin/<b>`, run `git fetch origin <b>` and use `origin/<b>` as `<base>`. For example, `main` becomes `origin/main`. If the fetch fails, stop and report it: an old `origin/<b>` gives a wrong diff. Use a commit or tag as given. Confirm the base resolves with `git rev-parse <base>`. The diff is `git diff <base>...HEAD`, plus uncommitted changes (`git diff HEAD`) and new files (`git ls-files --others --exclude-standard`) when the working tree isn't clean. List the commits with `git log --oneline <base>..HEAD`. Stop and report if the base doesn't resolve or the diff is empty.
 2. **Find the spec.** Take the first source that exists:
    1. the spec source the caller passed
    2. the `Ticket:` line in the evidence log header
    3. a `Ticket: <path>` or `Closes #<n>` line in the commit messages, or in the body of the branch's PR (`gh pr view --json body`)
    4. a file under `docs/tickets/` or `docs/specs/`, in any subfolder, whose name contains the branch's slug, the part after `<type>/`
 
-   Read a ticket file whole. Read an issue with `gh issue view <n> --comments`. Then read the spec the ticket links. If none of these exist, ask the user. If they say there is no spec, the Spec review reports "no spec" and only the Standards review runs.
+   Read a ticket file whole. Read an issue with `gh issue view <n> --comments`. Then read the spec the ticket links. If the evidence log has a `Plan` section, read it too: the criteria the user approved there win over the ticket's where they differ. If none of these sources exist, ask the user. When the caller passed "no spec", or the user says there is none, skip the Spec review, report "no spec" under its heading, and run only the Standards review.
 3. **Find the standards.** List every file that says how code in this repo is written: `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`, style guides, `CONTEXT.md` and decisions in `docs/adr/`. Note the linters and formatters configured in the repo; the review skips what they enforce.
 4. **Review both axes in parallel.** Start two subagents with fresh context, in the same message, and wait for both. Give each the diff commands, the commit list, and its brief:
-   - **Spec reviewer:** the ticket and spec contents, and the brief in [Spec brief](#spec-brief).
+   - **Spec reviewer:** the ticket, the spec and the approved `Plan` if there is one, and the brief in [Spec brief](#spec-brief).
    - **Standards reviewer:** the list of standards files, the full text of [references/standards.md](references/standards.md), and the brief in [Standards brief](#standards-brief).
 
    Without subagents, run the Spec review first and write its report, then run the Standards review. Keep the two reports separate either way.
-5. **Report.** Print `## Spec`, then `## Standards`, each with its Required findings first, as the reviewers wrote them. Don't merge, move or re-rank findings between the axes. End with one line per axis: the count of Required and Optional findings, and the worst Required finding.
+5. **Report.** Print `## Spec`, then `## Standards`, each with its Required findings first, as the reviewers wrote them. Don't merge, move or re-rank findings between the axes. End with one line per axis: the count of Required and Optional findings, and the worst Required finding, or "none".
 
 ## Spec brief
 
