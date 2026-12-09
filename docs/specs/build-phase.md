@@ -2,7 +2,7 @@
 
 **Brief:** none. The idea was agreed in conversation on 2026-12-08:
 - **Why:** kpstack covers Plan (`ideate`, `to-spec`, `to-tickets`) but nothing after it. Tickets need a structured way to become reviewed pull requests.
-- **Core flow:** a ready ticket goes `/isolate` → `/implement` → `/prove` → `/review-loop` → `/open-pr`, and `/cleanup` removes finished worktrees.
+- **Core flow:** a ready ticket goes `/implement` → `/prove` → `/review-loop` → `/open-pr`. `/implement` runs `/isolate` first, and `/cleanup` removes finished worktrees.
 - **Direction:** structured, gated skills in the style of rstack (`new-feature`, `code-structure`, `evidence-driven-testing`, its `AGENTS.md` Done list), combined with Matt Pocock's `implement` (ticket-driven TDD at agreed seams, layered checks).
 
 **Tier:** MVP
@@ -42,7 +42,7 @@
 - **AC-9:** Must not edit files before the branch check passes. Any failed step stops the skill with the error, except `gh`: when it can't run, the report says what couldn't be checked.
 
 **`/implement`**
-- **AC-10:** Given the current branch is `main` or the session isn't in a linked worktree, it stops and points to `/isolate`.
+- **AC-10:** `/implement` runs `/isolate` with the ticket, or the task description when there's no ticket, before its other gates and works in the worktree it reports. If `/isolate` stops, `/implement` stops.
 - **AC-11:** Given a ticket whose dependency hasn't merged (see D-12), it stops and names the blocking ticket, unless the user stacked the branch on that dependency's branch; then it says the PR must wait for the dependency.
 - **AC-12:** It shows the plan (criteria restated, files to change, test seams) and waits for approval before changing any file.
 - **AC-13:** For each acceptance criterion it records the failing run, then the passing run, in the evidence log, each with the commit SHA.
@@ -141,7 +141,7 @@ N/A: existing repo.
   - **S3 Dogfood run:** the skill runs on the next real kpstack ticket. Its evidence log and resulting PR are the proof.
 - **Coverage:**
   - S1: AC-35 to AC-41.
-  - S2: AC-1 to AC-9 (`/isolate`), AC-10, AC-11, AC-14, AC-16 (`/implement` stops and fallback), AC-17, AC-21 (`/prove` temporary checkout), AC-32 to AC-34 (`/cleanup`).
+  - S2: AC-1 to AC-9 (`/isolate`), AC-10, AC-11, AC-14, AC-16 (`/implement` runs `/isolate`, stops and fallback), AC-17, AC-21 (`/prove` temporary checkout), AC-32 to AC-34 (`/cleanup`).
   - S3: AC-12, AC-13, AC-15, AC-18 to AC-20, AC-22 to AC-31.
 - **Modules under test:** each skill's `SKILL.md` as followed by an agent; `AGENTS.md`; `README.md`.
 - **Existing examples:** none in this repo. rstack's `tests/` (pytest around its helper scripts) is the model if scenario runs are scripted later.

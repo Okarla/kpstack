@@ -1,6 +1,6 @@
 ---
 name: implement
-description: Use when a ready ticket should become committed, tested code, usually after /isolate set up its worktree. Checks the ticket's dependencies merged, waits for approval of a plan, then builds each acceptance criterion test-first and records the runs in the evidence log.
+description: Use when a ready ticket should become committed, tested code. Runs /isolate first to set up or confirm the ticket's worktree, checks the ticket's dependencies merged, waits for approval of a plan, then builds each acceptance criterion test-first and records the runs in the evidence log.
 disable-model-invocation: true
 ---
 
@@ -10,13 +10,15 @@ Turn one ticket into committed, tested code on the task's branch. The work is **
 
 A ticket reference: a ticket file (`docs/tickets/<name>/NN-<slug>.md`) or a GitHub issue number. Read the whole ticket, and the spec it links. For an issue, read it with `gh issue view <n> --comments`. Say the ticket's title before you start.
 
-If the user gives no ticket, ask for one, or suggest `/to-tickets`. If they'd rather build from a plan in the conversation, use it, and mark each criterion you write as yours so the user checks it.
+If the user gives no ticket and no description of the change, ask for one, or suggest `/to-tickets`. For a small change, such as a bug fix, build from the user's description and a plan in the conversation, and mark each criterion you write as yours so the user checks it.
 
 ## Entry gates
 
 Stop at the first gate that fails, say which, and hand off nothing.
 
-1. **Isolated.** `git rev-parse --path-format=absolute --git-dir --git-common-dir` prints two different paths, and `git branch --show-current` prints a branch that isn't `main`. Empty output means a detached HEAD, which fails too. Otherwise stop and point to `/isolate`.
+1. **Isolated.** Run `/isolate` every time, with the ticket reference, or with the task description when there's no ticket. If `/isolate` stops, stop and give its report. Otherwise `cd` into the worktree path it reports and run every later command there.
+
+   If a later gate fails, name that worktree in the report, so the user can keep it or remove it with `/cleanup`.
 2. **Dependencies merged.** Every ticket under "Depends on" has merged, or this branch is stacked on its branch, using [references/dependencies.md](references/dependencies.md). Otherwise stop and name each blocking ticket.
 3. **Checks known.** Use the repo's "Checks in this repo" section in `AGENTS.md`. If there isn't one, find the checks in the manifests (`package.json` scripts, `Makefile`, CI config) and confirm them with the user once.
 
@@ -65,4 +67,5 @@ The user decides how to continue. Leave the criterion's status as it is.
 | "The red run doesn't need recording" | `/prove` and the PR body cite it. Record it. |
 | "This failure is flaky, I'll rerun until green" | A second failure is a hard stop. |
 | "While I'm here, I'll fix this too" | Note it in the report. Build only the ticket. |
+| "I'm already on a branch, I can skip `/isolate`" | Run it. It checks the branch belongs to this ticket and keeps it if so. |
 | "The dependency is nearly merged" | Merged, or stacked by the user. Otherwise name it as blocking. |
