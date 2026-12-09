@@ -1,6 +1,6 @@
 # Reviewing without `/code-review`
 
-Review `git diff <base>...HEAD` on two axes and report them separately, so one can't hide the other.
+Review `git diff origin/<base>...HEAD` on two axes and report them separately, so one can't hide the other.
 
 ## Spec
 
