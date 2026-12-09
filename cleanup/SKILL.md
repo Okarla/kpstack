@@ -8,11 +8,11 @@ Remove the worktrees whose work is finished, and only those. A worktree is remov
 
 ## Steps
 
-1. **List.** First, before changing directory, record the worktree this session runs in: `git rev-parse --path-format=absolute --show-toplevel`. Then, from the main checkout's root (the first path in `git worktree list`), run `git worktree list --porcelain`. Compare paths after resolving symlinks (`realpath`), since `/tmp` and `/private/tmp` name the same folder on macOS. The main checkout and the session's worktree stay, whatever the checks say. So do worktrees marked `locked` or `prunable`; report them with that reason.
+1. **List.** First, before changing directory, record the worktree this session runs in: `git rev-parse --path-format=absolute --show-toplevel`. Then, from the main checkout's root (the first path in `git worktree list`), run `git worktree list --porcelain`. Compare paths after resolving symlinks (`realpath`), since `/tmp` and `/private/tmp` name the same folder on macOS. The main checkout and the session's worktree stay, whatever the checks say. So do worktrees marked `locked` or `prunable`, and any worktree on `main`; report them with that reason.
 2. **Sync.** `git fetch origin --prune`, so the checks see current remote branches. If it fails, stop and report the error: stale remote refs can make unpushed work look pushed.
 3. **Check.** Run every check in the reference against each other worktree, in order, and record the first one that fails. `gh` failing changes only check 2, as the reference says.
 4. **Remove.** For each worktree that passed every check:
-   1. `git worktree remove <path>`, without `--force`. Git refuses to remove a worktree with changes, which is one more guard.
+   1. Run check 5 (`lsof`) once more, since something may have started there since step 3. Then `git worktree remove <path>`, without `--force`. Git refuses to remove a worktree with changes, which is one more guard.
    2. `git branch -D <branch>`. `-D` is needed because squash merges make `-d` refuse; check 2 already showed the work is in `main` or the PR is closed.
 
    If either command fails, keep going with the next worktree and report the error against this one.
