@@ -43,7 +43,7 @@
 
 **`/implement`**
 - **AC-10:** Given the current branch is `main` or the session isn't in a linked worktree, it stops and points to `/isolate`.
-- **AC-11:** Given a ticket whose dependency hasn't merged (see D-12), it stops and names the blocking ticket.
+- **AC-11:** Given a ticket whose dependency hasn't merged (see D-12), it stops and names the blocking ticket, unless the user stacked the branch on that dependency's branch; then it says the PR must wait for the dependency.
 - **AC-12:** It shows the plan (criteria restated, files to change, test seams) and waits for approval before changing any file.
 - **AC-13:** For each acceptance criterion it records the failing run, then the passing run, in the evidence log, each with the commit SHA.
 - **AC-14:** It hard-stops and reports when the same check fails twice in a row, the code contradicts the spec, or the work needs a new dependency or a public API or schema change.
@@ -217,7 +217,7 @@ N/A: existing repo.
 ### D-12: How a ticket counts as merged
 - **From:** spec
 - **Options:** a status field in ticket files — needs an edit after every merge; derive it from merged PRs
-- **Chosen:** derive it: a GitHub issue ticket is merged when it's closed by a merged PR; a file ticket is merged when a merged PR's body has `Ticket: <path>` (`gh pr list --state merged --search "<path> in:body"`). Without `gh`, ask the user.
+- **Chosen:** derive it: a GitHub issue ticket is merged when it's closed by a merged PR; a file ticket is merged when a merged PR's body has `Ticket: <path>` (`gh pr list --state merged --search "<path> in:body"`). Without `gh`, ask the user. A branch the user stacked on a dependency's open PR branch counts as having that dependency, and its PR waits for the dependency to merge.
 - **Cost:** PRs opened without `/open-pr` must add the `Ticket:` line by hand
 
 ### D-13: Evidence log format
