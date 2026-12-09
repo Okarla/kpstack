@@ -19,7 +19,7 @@ Stop at the first step that fails, and report the command and its error. The one
    - **Branch is `<other type>/<slug>` or `<any type>/<slug>-N`, or the user may have meant this worktree for this task:** ask the user whether to reuse it. Keep it only if they say yes.
    - **Anything else:** it belongs to another task. Leave it as it is and work from the main checkout, the first path in `git worktree list`.
 
-   If no worktree was kept so far, look in `git worktree list --porcelain` for another worktree on a branch from the same three cases, such as one an earlier run left behind. Keep an exact match, ask about the others, and `cd` into the one you keep.
+   If no worktree was kept so far, look in `git worktree list --porcelain` for a worktree on this task's branch, such as one an earlier run left behind. Keep one on exactly `<type>/<slug>`. Ask about one on `<other type>/<slug>` or `<any type>/<slug>-N`. Skip every other worktree. `cd` into the one you keep.
 
    A kept worktree still has to pass step 6's branch check (not `main`, not detached). Then skip to step 7 and report that you reused it.
 2. **Sync.** `git fetch origin --prune`.
@@ -52,6 +52,6 @@ If `/implement` ran `/isolate`, return to its next gate. Otherwise continue with
 | Thought | Reality |
 |---|---|
 | "It's a tiny change, I'll do it on `main`" | Every edit gets a worktree. Step 6 is the gate. |
-| "The name is taken, I'll reuse that branch" | Add a suffix. The existing branch belongs to some other work. |
+| "The name is taken in step 4, I'll reuse that branch" | Add a suffix. Step 1 already kept or skipped this task's worktree, so the existing branch belongs to some other work. |
 | "I'll copy `.env` so tests run" | Name it in the report. The user creates it. |
 | "That worktree is stale, I'll remove it" | List it. `/cleanup` checks it's safe to delete. |

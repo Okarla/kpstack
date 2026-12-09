@@ -10,7 +10,7 @@ Turn one ticket into committed, tested code on the task's branch. The work is **
 
 A ticket reference: a ticket file (`docs/tickets/<name>/NN-<slug>.md`) or a GitHub issue number. Read the whole ticket, and the spec it links. For an issue, read it with `gh issue view <n> --comments`. Say the ticket's title before you start.
 
-If the user gives no ticket, ask for one, or suggest `/to-tickets`. If they'd rather build from a plan in the conversation, use it, and mark each criterion you write as yours so the user checks it.
+If the user gives no ticket and no description of the change, ask for one, or suggest `/to-tickets`. For a small change, such as a bug fix, build from the user's description and a plan in the conversation, and mark each criterion you write as yours so the user checks it.
 
 ## Entry gates
 
