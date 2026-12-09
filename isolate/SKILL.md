@@ -12,7 +12,7 @@ Give each editing task its own worktree and branch, so the work never lands on `
 
 ## Steps
 
-Stop at the first step that fails, and report the command and its error. The one exception is `gh` in step 3, which only limits the report. Edit no file until step 6 passes.
+Stop at the first step that fails, and report the command and its error. The one exception is `gh` (steps 3 and 8): when it fails, the report says what couldn't be checked and the steps carry on. Edit no file until step 6 passes.
 
 1. **Check for existing isolation.** Work out the task's branch name with step 4's rules, then run `git rev-parse --path-format=absolute --git-dir --git-common-dir` and `git branch --show-current`. The session is in a **linked worktree** when the two paths differ. If it's in a linked worktree whose branch is the task's branch, with or without a `-N` suffix, or the user says this worktree is for this task, keep it: skip to step 7 and report that you reused it. Any other linked worktree belongs to another task: leave it as it is and work from the main checkout, the first path in `git worktree list`.
 2. **Sync.** `git fetch origin --prune`.
