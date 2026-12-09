@@ -1,0 +1,3 @@
+interface:
+  display_name: "Review Loop"
+  short_description: "Review and fix a branch until clean or capped"
