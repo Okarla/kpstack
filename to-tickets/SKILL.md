@@ -68,7 +68,7 @@ Write each ticket with [references/ticket-template.md](references/ticket-templat
 
 The spec and any parent issue stay as they are.
 
-Then list what you published, with paths or URLs, and name the tickets that are **ready now** because everything they depend on has merged. Each one goes through Build on its own, starting with `/isolate`.
+Then list what you published, with paths or URLs, and name the tickets that are **ready now** because everything they depend on has merged. Each one goes through Build on its own, starting with `/implement`, which runs `/isolate` first.
 
 <HARD-GATE>
 No tickets published and no code until the user approves the plan. That covers product code, scaffolding, branches for the tickets, or invoking an implementation skill. Reading code and the spec is fine.

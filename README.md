@@ -105,7 +105,9 @@ ticket 01's PR is merged, or it can stack on ticket 01's branch.
    for overlapping work, then creates the worktree
    `.worktrees/add-with-due-date` on a new branch, `feat/add-with-due-date`,
    from `origin/main`, and installs dependencies from the lockfile. If the
-   session is already in that worktree, it keeps it.
+   session is already in that ticket's worktree, it keeps it. If you stacked
+   ticket 02 on ticket 01's branch, `/isolate` asks whether to use that
+   worktree.
 
 5. **`/implement`**
 

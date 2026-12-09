@@ -1,6 +1,6 @@
 ---
 name: implement
-description: Use when a ready ticket should become committed, tested code. Runs /isolate first if the session isn't in the ticket's worktree, checks the ticket's dependencies merged, waits for approval of a plan, then builds each acceptance criterion test-first and records the runs in the evidence log.
+description: Use when a ready ticket should become committed, tested code. Runs /isolate first to set up or confirm the ticket's worktree, checks the ticket's dependencies merged, waits for approval of a plan, then builds each acceptance criterion test-first and records the runs in the evidence log.
 disable-model-invocation: true
 ---
 
@@ -16,7 +16,9 @@ If the user gives no ticket, ask for one, or suggest `/to-tickets`. If they'd ra
 
 Stop at the first gate that fails, say which, and hand off nothing.
 
-1. **Isolated.** Run `/isolate` with the ticket reference, every time. If the session is already in this ticket's worktree, `/isolate` keeps it; otherwise it creates one or asks the user which to use. If `/isolate` stops, stop too and give its report. Otherwise `cd` into the worktree path it reports, and run every later command there. Then confirm: `git rev-parse --path-format=absolute --git-dir --git-common-dir` prints two different paths, and `git branch --show-current` prints the worktree's branch, not `main` and not empty (a detached HEAD).
+1. **Isolated.** Run `/isolate` every time, with the ticket reference, or with the task description when there's no ticket. If `/isolate` stops, stop and give its report. Otherwise `cd` into the worktree path it reports and run every later command there.
+
+   If a later gate fails, name that worktree in the report, so the user can keep it or remove it with `/cleanup`.
 2. **Dependencies merged.** Every ticket under "Depends on" has merged, or this branch is stacked on its branch, using [references/dependencies.md](references/dependencies.md). Otherwise stop and name each blocking ticket.
 3. **Checks known.** Use the repo's "Checks in this repo" section in `AGENTS.md`. If there isn't one, find the checks in the manifests (`package.json` scripts, `Makefile`, CI config) and confirm them with the user once.
 
