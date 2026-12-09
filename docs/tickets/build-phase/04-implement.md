@@ -14,7 +14,7 @@
 
 ## Acceptance criteria
 - [ ] AC-10: Given the current branch is `main` or the session isn't in a linked worktree, it stops and points to `/isolate`.
-- [ ] AC-11: Given a ticket whose dependency hasn't merged (D-12), it stops and names the blocking ticket.
+- [ ] AC-11: Given a ticket whose dependency hasn't merged (D-12), it stops and names the blocking ticket, unless the user stacked the branch on that dependency's branch; then it says the PR must wait for the dependency.
 - [ ] AC-12: It shows the plan (criteria restated, files to change, test seams) and waits for approval before changing any file.
 - [ ] AC-13: For each acceptance criterion it records the failing run, then the passing run, in the evidence log, each with the commit SHA.
 - [ ] AC-14: It hard-stops and reports when the same check fails twice in a row, the code contradicts the spec, or the work needs a new dependency or a public API or schema change.

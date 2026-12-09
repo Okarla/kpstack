@@ -15,8 +15,8 @@ A ticket's "Depends on" line names the tickets that must merge first. Check each
   gh issue view <n> --json state,closedByPullRequestsReferences
   ```
 
-  `state` is `CLOSED` and the list has a PR.
+  `state` is `CLOSED` and one of the listed PRs is merged: check each with `gh pr view <pr> --json state`. An issue closed by hand doesn't count.
 
-**Stacked branches.** When the user built this branch on top of a dependency's unmerged branch, that dependency counts as present: find its open PR the same way with `--state open`, and confirm `git merge-base --is-ancestor <its headRefOid> HEAD` succeeds. Say in the report that the dependency is stacked, not merged, so the PR has to wait for it.
+**Stacked branches.** When the user built this branch on top of a dependency's unmerged branch, that dependency counts as present: find its open PR the same way with `--state open --json number,headRefName,headRefOid`, run `git fetch origin <headRefName>`, and confirm `git merge-base --is-ancestor <headRefOid> HEAD` succeeds. Only the user stacks a branch; never stack one yourself to get past this gate. Say in the report that the dependency is stacked, not merged, so the PR has to wait for it.
 
 If `gh` isn't installed or can't reach the remote, ask the user whether each dependency has merged.

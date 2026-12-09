@@ -16,26 +16,26 @@ If the user gives no ticket, ask for one, or suggest `/to-tickets`. If they'd ra
 
 Stop at the first gate that fails, say which, and hand off nothing.
 
-1. **Isolated.** `git rev-parse --path-format=absolute --git-dir --git-common-dir` prints two different paths, and `git branch --show-current` prints a branch that isn't `main`. Otherwise stop and point to `/isolate`.
-2. **Dependencies merged.** Every ticket under "Depends on" has merged, using [references/dependencies.md](references/dependencies.md). Otherwise stop and name each blocking ticket.
-3. **Checks known.** Find the repo's checks as the `AGENTS.md` "Checks" section says.
+1. **Isolated.** `git rev-parse --path-format=absolute --git-dir --git-common-dir` prints two different paths, and `git branch --show-current` prints a branch that isn't `main`. Empty output means a detached HEAD, which fails too. Otherwise stop and point to `/isolate`.
+2. **Dependencies merged.** Every ticket under "Depends on" has merged, or this branch is stacked on its branch, using [references/dependencies.md](references/dependencies.md). Otherwise stop and name each blocking ticket.
+3. **Checks known.** Use the repo's "Checks in this repo" section in `AGENTS.md`. If there isn't one, find the checks in the manifests (`package.json` scripts, `Makefile`, CI config) and confirm them with the user once.
 
 ## Steps
 
-1. **Open the evidence log.** Create `.artifacts/<slug>/evidence.md` in the worktree, where `<slug>` is the worktree's folder name, using the format in `AGENTS.md` ("Evidence log"). If it exists, append to it. Fill the header: task, ticket, branch and base commit (`git merge-base HEAD origin/main`).
-2. **Map the ticket onto the code.** Read the code each criterion touches, how similar behavior is built and tested, and the terms in `CONTEXT.md` and decisions in `docs/adr/` if the repo has them. The existing architecture wins. When a criterion needs a new module boundary or a shared operation, use `/codebase-design`.
-3. **Plan.** Show the user:
+1. **Map the ticket onto the code.** Read the code each criterion touches, how similar behavior is built and tested, and the terms in `CONTEXT.md` and decisions in `docs/adr/` if the repo has them. The existing architecture wins. When a criterion needs a new module boundary or a shared operation, use `/codebase-design`.
+2. **Plan.** Show the user:
    - each acceptance criterion, restated in a line
    - the seam that proves it, from the ticket's Proof section, and the existing test it follows
    - the files you expect to change
    - the order you'll build the criteria in
 
-   Wait for approval. Change nothing in the repo until the user approves. Then write the approved plan under `Plan` in the log.
+   Wait for approval, and create no file until the user approves.
+3. **Open the evidence log.** Create `.artifacts/<slug>/evidence.md` in the worktree, where `<slug>` is the worktree's folder name, using the format in `AGENTS.md` ("Evidence log"), or append to it if it exists. Fill the header: task, ticket, branch, and base (`origin/main`, or the dependency's branch when stacked) with its commit. Write the approved plan under `Plan`.
 4. **Build each criterion, in order.** Use `/tdd` for each one:
    1. **Red.** Write one test through the criterion's seam. Run it and watch it fail for the reason the criterion names. Record the command, the failing output and `git rev-parse --short HEAD` under `TDD runs`.
    2. **Green.** Write the least code that passes it. Record the passing run the same way.
    3. **Refactor** with the tests green.
-   4. Run the type checker and the touched test files. Commit with the criterion in the message (`AC-3: ...`), then add the criterion to the `Criteria` table with status `untested: awaiting /prove` and a pointer to its runs. `/prove` sets the final status.
+   4. Run the type checker and the touched test files. Commit with the criterion in the message (`AC-3: ...`), add that commit's SHA next to the green run, then add the criterion to the `Criteria` table with status `untested: awaiting /prove` and a pointer to its runs. `/prove` sets the final status.
 
    A criterion with no automated seam, such as a docs change or an agent skill, still goes red then green: run the check or scenario the ticket names before the change (it fails) and after (it passes).
 5. **Final checks.** Run the repo's full checks and test suite on the last commit. Record them under `Checks` with the SHA.
@@ -65,4 +65,4 @@ The user decides how to continue. Leave the criterion's status as it is.
 | "The red run doesn't need recording" | `/prove` and the PR body cite it. Record it. |
 | "This failure is flaky, I'll rerun until green" | A second failure is a hard stop. |
 | "While I'm here, I'll fix this too" | Note it in the report. Build only the ticket. |
-| "The dependency is nearly merged" | Merged means merged. Name it as blocking. |
+| "The dependency is nearly merged" | Merged, or stacked by the user. Otherwise name it as blocking. |
