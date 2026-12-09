@@ -1,6 +1,6 @@
 # Clean-code pass
 
-Run this in each criterion's refactor step, with the tests green, over the code this criterion added or changed: `git diff` before you commit. Fix what you find, rerun the tests after each fix, and keep behavior the same. Fix a bug only if a test shows it.
+Run this in each criterion's refactor step, with the tests green, over the code this criterion added or changed: `git diff HEAD`, plus each new file that `git ls-files --others --exclude-standard` lists, before you commit. Fix what you find, rerun the tests after each fix, and keep behavior the same. If you spot a bug, note it in the report; don't fix it here.
 
 A rule in the repo's own standards files wins over this list when the two disagree.
 
@@ -22,11 +22,11 @@ A rule in the repo's own standards files wins over this list when the two disagr
 
 - **A near-copy of an existing helper.** Search the codebase for one before writing it, and reuse it.
 - **Logic in the wrong layer.** Feature logic in a shared module, or an implementation detail leaking through an API, goes in the module that owns it.
-- **A file past 1,000 lines.** If this change takes a file from under 1,000 lines to over it, split out a focused module first, or say in the report why the file should stay whole.
+- **A file past 1,000 lines.** If this change takes a file from under 1,000 lines to over it, stop and ask whether to split out a focused module, as in [Stay in scope](#stay-in-scope).
 
 ## Stay in scope
 
-Simplify only the code the ticket touches. When the clean fix needs restructuring outside it, leave that code as it is and describe the restructure in the report as a follow-up.
+Simplify only the code the ticket touches, inside the files the approved plan names. When the clean fix needs a new file or module, or restructuring outside that code, stop and ask: it changes the plan. Use `/codebase-design` for a new boundary the user approves. A restructure the user doesn't take on now goes in the report as a follow-up.
 
 ## Credits
 

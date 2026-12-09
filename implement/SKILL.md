@@ -4,7 +4,7 @@ description: Use when a ready ticket should become committed, tested code. Runs 
 disable-model-invocation: true
 ---
 
-Turn one ticket into committed, tested code on the task's branch. The work is **done** when every acceptance criterion in the ticket has a test that went red, then green, every run is in the evidence log, and the repo's checks on the final commit fail nowhere they passed on the base.
+Turn one ticket into committed, tested code on the task's branch. The work is **done** when every acceptance criterion in the ticket has a test that went red, then green, every run is in the evidence log, and the repo's checks pass on the final commit.
 
 ## Input
 
@@ -35,7 +35,9 @@ Stop at the first gate that fails, say which, and hand off nothing.
    Wait for approval, and create no file until the user approves.
 3. **Open the evidence log.** Create `.artifacts/<slug>/evidence.md` in the worktree, where `<slug>` is the worktree's folder name, using the format in `AGENTS.md` ("Evidence log"), or append to it if it exists. Fill the header: task, ticket, branch, and base (`origin/main`, or the dependency's branch when stacked) with its commit. Write the approved plan under `Plan`.
 
-   Then record a baseline: run the repo's checks on the base commit, before any change, and record the result under `Checks` with the SHA. A check that already fails there is not this ticket's to fix: mark it as pre-existing and name it in the report. If the log already has a baseline, keep it.
+   Then record a baseline: run the repo's checks on the base commit and record the result under `Checks` as the baseline, with the base SHA. Run them where HEAD is the base: in the worktree if it has no commits past the base and no uncommitted changes, otherwise in a temporary checkout (`d=$(mktemp -d); git worktree add --detach "$d" <base SHA>`, then `git worktree remove --force "$d"` and `git worktree prune` when done). If the log already has a baseline for the same base SHA, keep it.
+
+   If a check fails on the base, stop before building: that's a hard stop. Name each failing check, so the user can fix the base first or decide how to continue. The later skills need the checks to pass, so a red base would block the ticket anyway.
 4. **Build each criterion, in order.** Use `/tdd` for each one:
    1. **Red.** Write one test through the criterion's seam. Run it and watch it fail for the reason the criterion names. Record the command, the failing output and `git rev-parse --short HEAD` under `TDD runs`.
    2. **Green.** Write the least code that passes it. Record the passing run the same way.
@@ -43,13 +45,14 @@ Stop at the first gate that fails, say which, and hand off nothing.
    4. Run the type checker and the touched test files. Commit with the criterion in the message (`AC-3: ...`), add that commit's SHA next to the green run, then add the criterion to the `Criteria` table with status `untested: awaiting /prove` and a pointer to its runs. `/prove` sets the final status.
 
    A criterion with no automated seam, such as a docs change or an agent skill, still goes red then green: run the check or scenario the ticket names before the change (it fails) and after (it passes).
-5. **Final checks.** Run the repo's full checks and test suite on the last commit. Record them under `Checks` with the SHA. Any failure the baseline didn't have is this ticket's to fix.
+5. **Final checks.** Run the repo's full checks and test suite on the last commit. Record them under `Checks` with the SHA. The baseline passed, so any failure here is this ticket's to fix.
 6. **Report.** List each criterion with its status, the commits, the checks run and their result, and anything you noticed outside the ticket's scope. Then hand off to `/prove`.
 
 ## Hard stops
 
 Stop, record why in the log (or only in the report, if the log isn't open yet), and report the current state when:
 
+- the repo's checks fail on the base commit, before any change
 - the same check fails twice in a row after you tried to fix it
 - the code contradicts the ticket or the spec
 - a criterion needs a new dependency, or a change to a public API or data schema the ticket doesn't describe
@@ -73,6 +76,6 @@ The user decides how to continue. Leave the criterion's status as it is.
 | "It works, so it's done" | Working is green. Run the clean-code pass before you commit. |
 | "One more `if` here is the quickest fix" | A special case in a shared path is a design problem. Give it its own function or owner. |
 | "This restructure would make everything cleaner" | Simplify the code the ticket touches. Report the wider restructure as a follow-up. |
-| "That check was already failing, so I'll fix it" | A failure in the baseline isn't this ticket's. Name it in the report. |
+| "That check was already failing, I'll build anyway" | A red baseline is a hard stop. Name the failing checks. |
 | "I'm already on a branch, I can skip `/isolate`" | Run it. It checks the branch belongs to this ticket and keeps it if so. |
 | "The dependency is nearly merged" | Merged, or stacked by the user. Otherwise name it as blocking. |
