@@ -55,7 +55,8 @@ A Build skill that stops reports the real state and hands off nothing.
 Each task keeps one log at `.artifacts/<slug>/evidence.md` in its worktree
 (gitignored). Every Build skill appends to it; `/open-pr` turns it into the
 PR body, which is the permanent record. It starts with a header (task,
-ticket if any, branch, base commit) and has these sections:
+ticket if any, branch, base branch and its commit; the base is `main`, or
+the dependency's branch when the user stacked this one on it) and has these sections:
 
 - `Plan`: the approved plan from `/implement`.
 - `Criteria`: a table of acceptance criterion, status (`passed`, `failed`,
@@ -80,7 +81,7 @@ which ones ran.
 A task that opens a PR is done when all of these hold:
 
 - The changes are limited to the task, on its own branch, not `main`.
-- The checks pass, and pass again after rebasing onto `origin/main`.
+- The checks pass, and pass again after rebasing onto the base branch.
 - Runtime changes have before and after evidence; docs changes have their
   content and link check results.
 - "Writing for humans" ran over the commit messages, PR title and PR body.
