@@ -19,7 +19,7 @@
 - [ ] AC-6: For a code task in a repo with a lockfile, it installs dependencies with the matching package manager. For docs-only tasks or repos without a lockfile it installs nothing and reports what's missing.
 - [ ] AC-7: Must not copy `.env` or any other untracked file into the new worktree.
 - [ ] AC-8: It lists worktrees that meet the `/cleanup` removal rule and suggests `/cleanup`. It deletes nothing.
-- [ ] AC-9: Must not edit files before the branch check passes. Any failed step stops the skill with the error.
+- [ ] AC-9: Must not edit files before the branch check passes. Any failed step stops the skill with the error, except `gh`: when it can't run, the report says what couldn't be checked.
 
 ## Proof
 - S2 scenario run: proves AC-1 to AC-9.
