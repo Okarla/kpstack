@@ -42,7 +42,7 @@
 - **AC-9:** Must not edit files before the branch check passes. Any failed step stops the skill with the error, except `gh`: when it can't run, the report says what couldn't be checked.
 
 **`/implement`**
-- **AC-10:** Given the current branch is `main` or the session isn't in a linked worktree, it stops and points to `/isolate`.
+- **AC-10:** `/implement` runs `/isolate` with the ticket before its other gates and works in the worktree it reports. If `/isolate` stops, `/implement` stops. Amended: it used to stop and point to `/isolate`.
 - **AC-11:** Given a ticket whose dependency hasn't merged (see D-12), it stops and names the blocking ticket, unless the user stacked the branch on that dependency's branch; then it says the PR must wait for the dependency.
 - **AC-12:** It shows the plan (criteria restated, files to change, test seams) and waits for approval before changing any file.
 - **AC-13:** For each acceptance criterion it records the failing run, then the passing run, in the evidence log, each with the commit SHA.

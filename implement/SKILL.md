@@ -1,6 +1,6 @@
 ---
 name: implement
-description: Use when a ready ticket should become committed, tested code, usually after /isolate set up its worktree. Checks the ticket's dependencies merged, waits for approval of a plan, then builds each acceptance criterion test-first and records the runs in the evidence log.
+description: Use when a ready ticket should become committed, tested code. Runs /isolate first if the session isn't in the ticket's worktree, checks the ticket's dependencies merged, waits for approval of a plan, then builds each acceptance criterion test-first and records the runs in the evidence log.
 disable-model-invocation: true
 ---
 
@@ -16,7 +16,7 @@ If the user gives no ticket, ask for one, or suggest `/to-tickets`. If they'd ra
 
 Stop at the first gate that fails, say which, and hand off nothing.
 
-1. **Isolated.** `git rev-parse --path-format=absolute --git-dir --git-common-dir` prints two different paths, and `git branch --show-current` prints a branch that isn't `main`. Empty output means a detached HEAD, which fails too. Otherwise stop and point to `/isolate`.
+1. **Isolated.** Run `/isolate` with the ticket reference, every time. If the session is already in this ticket's worktree, `/isolate` keeps it; otherwise it creates one or asks the user which to use. If `/isolate` stops, stop too and give its report. Otherwise `cd` into the worktree path it reports, and run every later command there. Then confirm: `git rev-parse --path-format=absolute --git-dir --git-common-dir` prints two different paths, and `git branch --show-current` prints the worktree's branch, not `main` and not empty (a detached HEAD).
 2. **Dependencies merged.** Every ticket under "Depends on" has merged, or this branch is stacked on its branch, using [references/dependencies.md](references/dependencies.md). Otherwise stop and name each blocking ticket.
 3. **Checks known.** Use the repo's "Checks in this repo" section in `AGENTS.md`. If there isn't one, find the checks in the manifests (`package.json` scripts, `Makefile`, CI config) and confirm them with the user once.
 
@@ -65,4 +65,5 @@ The user decides how to continue. Leave the criterion's status as it is.
 | "The red run doesn't need recording" | `/prove` and the PR body cite it. Record it. |
 | "This failure is flaky, I'll rerun until green" | A second failure is a hard stop. |
 | "While I'm here, I'll fix this too" | Note it in the report. Build only the ticket. |
+| "I'm already on a branch, I can skip `/isolate`" | Run it. It checks the branch belongs to this ticket and keeps it if so. |
 | "The dependency is nearly merged" | Merged, or stacked by the user. Otherwise name it as blocking. |

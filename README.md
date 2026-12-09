@@ -99,16 +99,13 @@ todo a due date and list the overdue ones.
 Run steps 4 to 8 once per ticket, starting with 01. Ticket 02 can start once
 ticket 01's PR is merged, or it can stack on ticket 01's branch.
 
-4. **`/isolate`**
+4. **`/isolate`**, run for you by `/implement`
 
-   ```
-   /isolate docs/tickets/due-dates/01-add-with-due-date.md
-   ```
-
-   The agent checks open PRs for overlapping work, then creates the worktree
+   You don't type this one. `/implement` runs it first. It checks open PRs
+   for overlapping work, then creates the worktree
    `.worktrees/add-with-due-date` on a new branch, `feat/add-with-due-date`,
-   from `origin/main`, and installs dependencies from the lockfile. All the
-   work for this ticket happens in that worktree.
+   from `origin/main`, and installs dependencies from the lockfile. If the
+   session is already in that worktree, it keeps it.
 
 5. **`/implement`**
 
@@ -116,10 +113,10 @@ ticket 01's PR is merged, or it can stack on ticket 01's branch.
    /implement docs/tickets/due-dates/01-add-with-due-date.md
    ```
 
-   The agent shows a plan and waits for your approval. Then, for each
-   acceptance criterion, it writes a failing test, makes it pass, refactors,
-   and commits. Each test run goes into the evidence log at
-   `.artifacts/add-with-due-date/evidence.md`.
+   After `/isolate`, the agent works inside the ticket's worktree. It shows a
+   plan and waits for your approval. Then, for each acceptance criterion, it
+   writes a failing test, makes it pass, refactors, and commits. Each test run
+   goes into the evidence log at `.artifacts/add-with-due-date/evidence.md`.
 
 6. **`/prove`**
 
@@ -168,7 +165,7 @@ ticket 01's PR is merged, or it can stack on ticket 01's branch.
 
 `AGENTS.md` decides which steps a task needs.
 
-- **Bug fix**, for example "`todo list` crashes on an empty file": skip planning. Run `/isolate` with a short description of the bug, describe the bug to `/implement` instead of passing a ticket, then run `/prove`, `/review-loop` and `/open-pr`.
+- **Bug fix**, for example "`todo list` crashes on an empty file": skip planning. Describe the bug to `/implement` instead of passing a ticket, then run `/prove`, `/review-loop` and `/open-pr`.
 - **Docs fix**, for example a typo in the README: run `/isolate`, make the edit, run the checks, then `/open-pr`.
 
 `/to-tickets`, `/implement` and `/cleanup` start only when you type them. The

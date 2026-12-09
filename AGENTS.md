@@ -30,7 +30,8 @@ A Build skill that stops reports the real state and hands off nothing.
 4. **Isolate.** `/isolate` before any repository edit: a new worktree at
    `.worktrees/<slug>` (gitignored) on `<type>/<slug>` from `origin/main`,
    after checking open PRs for overlap. It keeps a worktree already assigned
-   to this task. Never build on `main`.
+   to this task. `/implement` runs it first, so a ticket needs no separate
+   `/isolate`. Never build on `main`.
 5. **Implement.** `/implement <ticket>` takes one ticket to committed, tested
    code: it checks the ticket's dependencies have merged, waits for approval
    of its plan, then builds each acceptance criterion test-first with `/tdd`
