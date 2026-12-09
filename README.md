@@ -51,6 +51,129 @@ Then copy [`AGENTS.md`](AGENTS.md) into the root of the repo you want agents
 to work in and replace its "Checks in this repo" section. Claude Code reads
 `CLAUDE.md`, so add one containing `@AGENTS.md`.
 
+## Usage
+
+This example follows one feature through the pipeline. The project is `todo`, a
+small Node command-line app that stores todos in a JSON file. Its checks in
+`AGENTS.md` are `npm test` and `npm run lint`. The feature lets the user give a
+todo a due date and list the overdue ones.
+
+### Plan the feature
+
+1. **`/ideate`**
+
+   ```
+   /ideate I want todos to have due dates
+   ```
+
+   The agent asks one question at a time: who uses due dates, why, and what's
+   out of scope. When you approve the brief, it saves
+   `docs/ideas/due-dates.md`.
+
+2. **`/to-spec`**
+
+   ```
+   /to-spec
+   ```
+
+   The agent reads the brief and works out the design with you: where the date
+   lives in the JSON file, which date formats it accepts, and what
+   `todo list --overdue` prints. When you approve the spec, it saves
+   `docs/specs/due-dates.md` with user stories, numbered acceptance criteria
+   and test seams.
+
+3. **`/to-tickets`**
+
+   ```
+   /to-tickets
+   ```
+
+   The agent cuts the spec into slices that each work end to end. When you
+   approve the plan, it writes one file per ticket, for example:
+
+   - `docs/tickets/due-dates/01-add-with-due-date.md`: `todo add "Pay rent" --due 2026-12-31` saves the date.
+   - `docs/tickets/due-dates/02-list-overdue.md`: `todo list --overdue` shows the todos past their date. Depends on 01.
+
+### Build each ticket
+
+Run steps 4 to 8 once per ticket, starting with 01. Ticket 02 can start once
+ticket 01's PR is merged, or it can stack on ticket 01's branch.
+
+4. **`/isolate`**
+
+   ```
+   /isolate docs/tickets/due-dates/01-add-with-due-date.md
+   ```
+
+   The agent checks open PRs for overlapping work, then creates the worktree
+   `.worktrees/add-with-due-date` on a new branch, `feat/add-with-due-date`,
+   from `origin/main`, and installs dependencies from the lockfile. All the
+   work for this ticket happens in that worktree.
+
+5. **`/implement`**
+
+   ```
+   /implement docs/tickets/due-dates/01-add-with-due-date.md
+   ```
+
+   The agent shows a plan and waits for your approval. Then, for each
+   acceptance criterion, it writes a failing test, makes it pass, refactors,
+   and commits. Each test run goes into the evidence log at
+   `.artifacts/add-with-due-date/evidence.md`.
+
+6. **`/prove`**
+
+   ```
+   /prove
+   ```
+
+   The agent runs the real commands, for example
+   `todo add "Pay rent" --due 2026-12-31` and then `todo list`, and records the
+   output. Each criterion ends as `passed`, `failed`, or `untested` with a
+   reason. For a bug fix, it first reproduces the bug on `origin/main`.
+
+7. **`/review-loop`**
+
+   ```
+   /review-loop
+   ```
+
+   The agent reviews the branch against the spec and the repo's standards,
+   fixes the Required findings, and reviews again. It stops when a round is
+   clean or after 5 rounds, and it says which.
+
+8. **`/open-pr`**
+
+   ```
+   /open-pr
+   ```
+
+   The agent checks the Done list in `AGENTS.md`, rebases onto `origin/main`,
+   runs the checks again, pushes, and opens the PR. The PR body comes from the
+   evidence log. It gives you the URL and leaves merging to you.
+
+### Clean up
+
+9. **`/cleanup`**
+
+   ```
+   /cleanup
+   ```
+
+   After you merge the PRs, run this from the main checkout. It removes each
+   worktree and branch whose PR is merged and whose work is pushed, and it
+   reports every worktree it kept with the reason.
+
+### Smaller tasks
+
+`AGENTS.md` decides which steps a task needs.
+
+- **Bug fix**, for example "`todo list` crashes on an empty file": skip planning. Run `/isolate` with a short description of the bug, describe the bug to `/implement` instead of passing a ticket, then run `/prove`, `/review-loop` and `/open-pr`.
+- **Docs fix**, for example a typo in the README: run `/isolate`, make the edit, run the checks, then `/open-pr`.
+
+`/to-tickets`, `/implement` and `/cleanup` start only when you type them. The
+other skills can also start on their own when your request matches them.
+
 ## Repo layout
 
 ```
