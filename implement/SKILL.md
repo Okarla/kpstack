@@ -33,9 +33,9 @@ Stop at the first gate that fails, say which, and hand off nothing.
    - the order you'll build the criteria in
 
    Wait for approval, and create no file until the user approves.
-3. **Open the evidence log.** Create `.artifacts/<slug>/evidence.md` in the worktree, where `<slug>` is the worktree's folder name, using the format in `AGENTS.md` ("Evidence log"), or append to it if it exists. Fill the header: task, ticket, branch, and base (`origin/main`, or the dependency's branch when stacked) with its commit. Write the approved plan under `Plan`.
+3. **Open the evidence log.** Create `.artifacts/<slug>/evidence.md` in the worktree, where `<slug>` is the worktree's folder name, using the format in `AGENTS.md` ("Evidence log"), or append to it if it exists. Fill the header: task, ticket, branch, and base (`origin/main`, or the dependency's branch when stacked) with its commit. That commit, the **base SHA**, is where this branch starts: run `git fetch origin <base branch>`, then `git merge-base HEAD origin/<base branch>`. It stays the same when the base branch moves on, and changes only if this branch is rebased. Write the approved plan under `Plan`.
 
-   Then record a baseline: on the base commit, run the same commands step 5 runs, the repo's checks and the full test suite, and record the result under `Checks` as the baseline, with the base SHA. Name each failure: the test, the lint error, the file. A check that only looks at changed files, such as a link check on changed docs, passes at baseline. Run them where HEAD is the base:
+   Then record a baseline: on the base SHA, run the same commands step 5 runs, the repo's checks and the full test suite, and record the result under `Checks` as the baseline, with the base SHA. Name each failure: the test, the lint error, the file. A check that only looks at changed files, such as a link check on changed docs, passes at baseline. Run them where HEAD is the base:
    - in the worktree, if it has no commits past the base and no uncommitted changes other than the gitignored evidence log
    - otherwise in a temporary checkout: `d=$(mktemp -d); echo "$d"; git worktree add --detach "$d" <base SHA>`, and keep the printed path. When the baseline is recorded, run `git worktree remove --force <that path>`, then `git worktree prune`.
 
