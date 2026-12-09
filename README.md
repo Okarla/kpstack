@@ -166,6 +166,29 @@ ticket 01's branch gets more commits, rebase ticket 02 onto it before running
    worktree and branch whose PR is merged and whose work is pushed, and it
    reports every worktree it kept with the reason.
 
+### Tickets in GitHub issues
+
+When `/to-tickets` asks where the tickets go, pick GitHub issues. It opens one
+issue per ticket in plan order, so ticket 02's "Depends on" line names ticket
+01's issue number, for example #41. It also adds a blocking link between them
+on GitHub, and it lists the tickets that are ready to start now.
+
+Pass the issue number to `/implement` instead of a file path:
+
+```
+/implement 41
+```
+
+- The agent reads the ticket with `gh issue view 41 --comments`, so comments on the issue count as part of the ticket.
+- `/isolate` names the branch after a shortened issue title, such as `feat/add-with-due-date`.
+- A dependency counts as merged when its issue was closed by a merged PR. An issue closed by hand doesn't count, and `/implement` stops and names it as blocking.
+- `/open-pr` writes `Closes #41` in the PR body, so merging the PR closes the issue and unblocks ticket 02.
+
+`/implement` builds one ticket per run and doesn't choose the order. Start
+with the tickets `/to-tickets` listed as ready. When a PR merges, the tickets
+that depended on it are ready, and `/implement` checks that before it starts.
+This needs the `gh` command installed and logged in.
+
 ### Smaller tasks
 
 `AGENTS.md` decides which steps a task needs.
