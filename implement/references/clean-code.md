@@ -26,7 +26,10 @@ A rule in the repo's own standards files wins over this list when the two disagr
 
 ## Stay in scope
 
-Simplify only the code the ticket touches, inside the files the approved plan names. When the clean fix needs a new file or module, or restructuring outside that code, stop and ask: it changes the plan. Use `/codebase-design` for a new boundary the user approves. A restructure the user doesn't take on now goes in the report as a follow-up.
+Simplify only the code the ticket touches, inside the files the approved plan names.
+
+- When the clean fix for the ticket's own code needs a new file or module, stop and ask: it changes the plan. Use `/codebase-design` for a new boundary the user approves.
+- When it needs restructuring outside the ticket's code, leave that code as it is and describe the restructure in the report as a follow-up.
 
 ## Credits
 
