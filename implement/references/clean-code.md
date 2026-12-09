@@ -1,6 +1,6 @@
 # Clean-code pass
 
-Run this in each criterion's refactor step, with the tests green, over the code this criterion added or changed: `git diff HEAD`, plus each new file that `git ls-files --others --exclude-standard` lists, before you commit. Fix what you find, rerun the tests after each fix, and keep behavior the same. If you spot a bug, note it in the report; don't fix it here.
+Run this in each criterion's refactor step, with the tests green, over the code this criterion added or changed: `git diff HEAD`, plus each new file that `git ls-files --others --exclude-standard` lists, before you commit. Fix what you find, rerun the tests after each fix, and keep behavior the same. If you spot a bug in this criterion's own code, go back to Red: write a test that shows it, then fix it. A bug in code the ticket didn't write goes in the report.
 
 A rule in the repo's own standards files wins over this list when the two disagree.
 

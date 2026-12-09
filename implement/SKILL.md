@@ -4,7 +4,7 @@ description: Use when a ready ticket should become committed, tested code. Runs 
 disable-model-invocation: true
 ---
 
-Turn one ticket into committed, tested code on the task's branch. The work is **done** when every acceptance criterion in the ticket has a test that went red, then green, every run is in the evidence log, and the repo's checks pass on the final commit.
+Turn one ticket into committed, tested code on the task's branch. The work is **done** when every acceptance criterion in the ticket has a test that went red, then green, every run is in the evidence log, and the repo's checks pass on the final commit, except failures the baseline already named that the user chose to continue past.
 
 ## Input
 
@@ -39,9 +39,9 @@ Stop at the first gate that fails, say which, and hand off nothing.
    - in the worktree, if it has no commits past the base and no uncommitted changes
    - otherwise in a temporary checkout: `d=$(mktemp -d); echo "$d"; git worktree add --detach "$d" <base SHA>`, and keep the printed path. Install dependencies there from the lockfile if the checks need them. When the baseline is recorded, run `git worktree remove --force <that path>`, then `git worktree prune`.
 
-   If the log already has a baseline for the same base SHA, keep it.
+   If the log already has a baseline for the same base SHA, keep it, along with any go-ahead recorded beside it.
 
-   If anything fails on the base, stop before building: that's a hard stop. Name each failure, so the user can fix the base first or tell you to continue. The later skills need the checks to pass, so a red base will block the ticket at `/review-loop` unless it's fixed.
+   If anything fails on the base, stop before building: that's a hard stop. Name each failure, so the user can fix the base first or tell you to continue. The later skills need the checks to pass, so a red base will block the ticket at `/review-loop` unless it's fixed. If the user tells you to continue, write their go-ahead beside the baseline under `Checks`, naming the failures it covers, and go on. A recorded go-ahead for the same base SHA lifts this stop on later runs.
 4. **Build each criterion, in order.** Use `/tdd` for each one:
    1. **Red.** Write one test through the criterion's seam. Run it and watch it fail for the reason the criterion names. Record the command, the failing output and `git rev-parse --short HEAD` under `TDD runs`.
    2. **Green.** Write the least code that passes it. Record the passing run the same way.
@@ -79,7 +79,7 @@ The user decides how to continue. Leave the criterion's status as it is.
 | "This failure is flaky, I'll rerun until green" | A second failure is a hard stop. |
 | "While I'm here, I'll fix this too" | Note it in the report. Build only the ticket. |
 | "It works, so it's done" | Working is green. Run the clean-code pass before you commit. |
-| "One more `if` here is the quickest fix" | A special case in a shared path is a design problem. Give it its own function, or ask before adding a module. |
+| "One more `if` here is the quickest fix" | A special case in a shared path is a design problem. Move it into the abstraction that owns the concept, or ask before adding a module. |
 | "This restructure would make everything cleaner" | Simplify the code the ticket touches. Report the wider restructure as a follow-up. |
 | "That check was already failing, I'll build anyway" | A red baseline is a hard stop. Name the failing checks. |
 | "I'm already on a branch, I can skip `/isolate`" | Run it. It checks the branch belongs to this ticket and keeps it if so. |
