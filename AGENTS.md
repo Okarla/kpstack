@@ -42,9 +42,8 @@ A Build skill that stops reports the real state and hands off nothing.
 7. **Review.** `/review-loop` for code and executable workflow changes. It
    runs `/code-review`, fixes Required findings, and re-runs until the
    review is clean or it hits its cap of 5 rounds; `--second-opinion` adds
-   a final Codex pass. Report the real outcome;
-   never claim a clean review you didn't get, and never raise the cap on
-   your own.
+   a final Codex pass. Report the real outcome; never claim a clean review
+   you didn't get, and never raise the cap on your own.
 8. **Open the PR.** `/open-pr` when the task calls for a PR: it checks the
    Done list, rebases onto `origin/main`, re-runs checks, pushes, opens the
    PR with a body built from the evidence log, and presents the PR URL.
@@ -56,7 +55,7 @@ A Build skill that stops reports the real state and hands off nothing.
 Each task keeps one log at `.artifacts/<slug>/evidence.md` in its worktree
 (gitignored). Every Build skill appends to it; `/open-pr` turns it into the
 PR body, which is the permanent record. It starts with a header (task,
-ticket, branch, base commit) and has these sections:
+ticket if any, branch, base commit) and has these sections:
 
 - `Plan`: the approved plan from `/implement`.
 - `Criteria`: a table of acceptance criterion, status (`passed`, `failed`,
@@ -71,7 +70,7 @@ sibling file and link to it. Never record secrets, tokens or `.env` values.
 
 ### Checks
 
-Skills run the commands under "Checks in this repo" below. If that section
+Skills run the commands under [Checks in this repo](#checks-in-this-repo). If that section
 is missing, find the checks in the repo's manifests (`package.json`
 scripts, `Makefile`, CI config), confirm them with the user once, and report
 which ones ran.
