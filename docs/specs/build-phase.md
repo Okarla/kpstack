@@ -2,7 +2,7 @@
 
 **Brief:** none. The idea was agreed in conversation on 2026-12-08:
 - **Why:** kpstack covers Plan (`ideate`, `to-spec`, `to-tickets`) but nothing after it. Tickets need a structured way to become reviewed pull requests.
-- **Core flow:** a ready ticket goes `/isolate` → `/implement` → `/prove` → `/review-loop` → `/open-pr`, and `/cleanup` removes finished worktrees.
+- **Core flow:** a ready ticket goes `/implement` → `/prove` → `/review-loop` → `/open-pr`. `/implement` runs `/isolate` first, and `/cleanup` removes finished worktrees.
 - **Direction:** structured, gated skills in the style of rstack (`new-feature`, `code-structure`, `evidence-driven-testing`, its `AGENTS.md` Done list), combined with Matt Pocock's `implement` (ticket-driven TDD at agreed seams, layered checks).
 
 **Tier:** MVP
@@ -42,7 +42,7 @@
 - **AC-9:** Must not edit files before the branch check passes. Any failed step stops the skill with the error, except `gh`: when it can't run, the report says what couldn't be checked.
 
 **`/implement`**
-- **AC-10:** `/implement` runs `/isolate` with the ticket before its other gates and works in the worktree it reports. If `/isolate` stops, `/implement` stops.
+- **AC-10:** `/implement` runs `/isolate` with the ticket, or the task description when there's no ticket, before its other gates and works in the worktree it reports. If `/isolate` stops, `/implement` stops.
 - **AC-11:** Given a ticket whose dependency hasn't merged (see D-12), it stops and names the blocking ticket, unless the user stacked the branch on that dependency's branch; then it says the PR must wait for the dependency.
 - **AC-12:** It shows the plan (criteria restated, files to change, test seams) and waits for approval before changing any file.
 - **AC-13:** For each acceptance criterion it records the failing run, then the passing run, in the evidence log, each with the commit SHA.

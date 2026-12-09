@@ -15,9 +15,11 @@ Give each editing task its own worktree and branch, so the work never lands on `
 Stop at the first step that fails, and report the command and its error. The one exception is `gh` (steps 3 and 8): when it fails, the report says what couldn't be checked and the steps carry on. Edit no file until step 6 passes.
 
 1. **Check for existing isolation.** Work out the task's `<type>/<slug>` with step 4's type and slug rules, without the suffix check, then run `git rev-parse --path-format=absolute --git-dir --git-common-dir` and `git branch --show-current`. The session is in a **linked worktree** when the two paths differ. If it's in a linked worktree:
-   - **Branch is `<any type>/<slug>`:** it's this task's worktree, even when its type differs from the one you picked. Keep it.
-   - **Branch is `<any type>/<slug>-N`, or the user may have meant this worktree for this task, such as a branch stacked on a dependency's branch:** ask the user whether to reuse it. Keep it only if they say yes.
+   - **Branch is exactly `<type>/<slug>`:** it's this task's worktree. Keep it.
+   - **Branch is `<other type>/<slug>` or `<any type>/<slug>-N`, or the user may have meant this worktree for this task:** ask the user whether to reuse it. Keep it only if they say yes.
    - **Anything else:** it belongs to another task. Leave it as it is and work from the main checkout, the first path in `git worktree list`.
+
+   If no worktree was kept so far, look in `git worktree list --porcelain` for another worktree on a branch from the same three cases, such as one an earlier run left behind. Keep an exact match, ask about the others, and `cd` into the one you keep.
 
    A kept worktree still has to pass step 6's branch check (not `main`, not detached). Then skip to step 7 and report that you reused it.
 2. **Sync.** `git fetch origin --prune`.
@@ -38,7 +40,7 @@ Stop at the first step that fails, and report the command and its error. The one
    - setup: dependencies installed, or what's missing (no `node_modules`, a `.env.example` with no `.env`, ...)
    - stale worktrees, with "run `/cleanup` to remove them"
 
-Then continue with the Build steps in the repo's `AGENTS.md`.
+If `/implement` ran `/isolate`, return to its next gate. Otherwise continue with the Build steps in the repo's `AGENTS.md`.
 
 ## Rules
 

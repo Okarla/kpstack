@@ -97,7 +97,10 @@ todo a due date and list the overdue ones.
 ### Build each ticket
 
 Run steps 4 to 8 once per ticket, starting with 01. Ticket 02 can start once
-ticket 01's PR is merged, or it can stack on ticket 01's branch.
+ticket 01's PR is merged. To start it sooner, stack it on ticket 01's branch:
+create its worktree yourself with
+`git worktree add .worktrees/list-overdue -b feat/list-overdue feat/add-with-due-date`,
+and `/isolate` keeps it because the branch has the ticket's slug.
 
 4. **`/isolate`**, run for you by `/implement`
 
@@ -105,9 +108,7 @@ ticket 01's PR is merged, or it can stack on ticket 01's branch.
    for overlapping work, then creates the worktree
    `.worktrees/add-with-due-date` on a new branch, `feat/add-with-due-date`,
    from `origin/main`, and installs dependencies from the lockfile. If the
-   session is already in that ticket's worktree, it keeps it. If you stacked
-   ticket 02 on ticket 01's branch, `/isolate` asks whether to use that
-   worktree.
+   ticket's worktree already exists, it keeps it.
 
 5. **`/implement`**
 
