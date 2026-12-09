@@ -3,7 +3,7 @@ name: prove
 description: Use after building a change that alters runtime behavior, usually after /implement, to capture evidence that each acceptance criterion holds. Reproduces a bug on origin/main before showing it fixed, and records every criterion as passed, failed or untested in the evidence log.
 ---
 
-Show that the change works when it runs, not only that its tests pass. Every acceptance criterion ends with a status in the evidence log: `passed`, `failed`, or `untested: <reason>`. The proof is **done** when no criterion is `failed`, every `passed` one points at a before and an after capture, and the repo's checks pass.
+Show that the change works when it runs, not only that its tests pass. Every acceptance criterion ends with a status in the evidence log: `passed`, `failed`, or `untested: <reason>`. The proof is **done** when no criterion is `failed`, every `passed` one points at its evidence (a before and an after capture, or for a docs-only change its check result), and the repo's checks pass.
 
 ## Entry gate
 
@@ -25,7 +25,7 @@ Run `git rev-parse --path-format=absolute --git-dir --git-common-dir` and `git b
 
      If the failure doesn't reproduce on `origin/main`, stop: the fix may be for a different problem. Remove the temporary checkout as in step 7, then report what you ran and what you saw.
    - **Feature:** cite the criterion's red run from `TDD runs` in the log. `main` has nothing to show for new behavior. With no red run recorded, mark the criterion `untested: no red run recorded` after the after capture.
-5. **Capture after.** Run the same capture in the task's worktree and label it with `git rev-parse --short HEAD`. Before trusting a running server, confirm with `lsof -i :<port>` that its process runs from this worktree.
+5. **Capture after.** Run the same capture in the task's worktree and label it with `git rev-parse --short HEAD`. Before trusting a running server, find its process with `lsof -i :<port>` and confirm with `lsof -a -p <pid> -d cwd` that it runs from this worktree.
 6. **Record.** Under `Runtime evidence`, add each criterion's before and after with their SHAs; put long output in a sibling file and link it. Update its status in `Criteria`:
    - `passed`: the after capture shows the behavior the criterion describes.
    - `failed`: it doesn't. Record it, remove any temporary checkout as in step 7, then stop and report what you saw against what the criterion says.
