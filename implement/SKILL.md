@@ -43,7 +43,7 @@ Stop at the first gate that fails, say which, and hand off nothing.
 
 ## Hard stops
 
-Stop, record why in the log, and report the current state when:
+Stop, record why in the log (or only in the report, if the log isn't open yet), and report the current state when:
 
 - the same check fails twice in a row after you tried to fix it
 - the code contradicts the ticket or the spec
