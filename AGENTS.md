@@ -25,8 +25,7 @@ step's description directly and say which skill was missing.
 
 ## Build
 
-Each Build skill has an entry gate, numbered steps and an exit gate. A skill
-that stops reports the real state and hands off nothing.
+A Build skill that stops reports the real state and hands off nothing.
 
 4. **Isolate.** `/isolate` before any repository edit: a new worktree at
    `.worktrees/<slug>` (gitignored) on `<type>/<slug>` from `origin/main`,
@@ -39,17 +38,16 @@ that stops reports the real state and hands off nothing.
    architecture wins.
 6. **Prove.** `/prove` for changed runtime behavior: a bug fix is reproduced
    on `origin/main` and shown fixed on the branch; a feature cites its red
-   test and shows the runtime result. Every criterion ends `passed`,
-   `failed` or `untested` with a reason.
+   test and shows the runtime result.
 7. **Review.** `/review-loop` for code and executable workflow changes. It
    runs `/code-review`, fixes Required findings, and re-runs until the
-   review is clean or it hits its cap of 5 rounds. Report the real outcome;
+   review is clean or it hits its cap of 5 rounds; `--second-opinion` adds
+   a final Codex pass. Report the real outcome;
    never claim a clean review you didn't get, and never raise the cap on
    your own.
 8. **Open the PR.** `/open-pr` when the task calls for a PR: it checks the
    Done list, rebases onto `origin/main`, re-runs checks, pushes, opens the
    PR with a body built from the evidence log, and presents the PR URL.
-   Never merge unless asked.
 9. **Clean up.** `/cleanup` after PRs merge: it removes worktrees whose work
    is merged and safe to drop, and reports the rest.
 
@@ -84,16 +82,23 @@ A task that opens a PR is done when all of these hold:
 
 - The changes are limited to the task, on its own branch, not `main`.
 - The checks pass, and pass again after rebasing onto `origin/main`.
-- Every acceptance criterion is `passed`, or `untested` with a reason, in
-  the evidence log.
 - Runtime changes have before and after evidence; docs changes have their
   content and link check results.
-- The review outcome is recorded: clean, or the real state at the cap.
-- `/unslop` ran over the commit messages, PR title and PR body.
-- The PR body says what changed, how it was tested, the evidence, the
-  review outcome and risks, and has a `Ticket:` line with the ticket path
-  or issue number. Dependent tickets use that line to tell it merged.
+- "Writing for humans" ran over the commit messages, PR title and PR body.
+- The PR body says what changed, how it was tested and the risks.
 - The PR is not merged unless the user asked.
+
+A task with a ticket also needs:
+
+- Every acceptance criterion `passed`, or `untested` with a reason, in the
+  evidence log, and the evidence in the PR body.
+- A `Ticket:` line in the PR body with the ticket path. For a GitHub issue
+  ticket, write `Closes #<n>` instead. Dependent tickets count a file ticket
+  as merged when a merged PR has its `Ticket:` line, and an issue ticket
+  when the issue is closed by a merged PR.
+
+A code or executable workflow change also needs its review outcome in the
+PR body: clean, or the real state at the cap.
 
 ## Writing for humans
 
