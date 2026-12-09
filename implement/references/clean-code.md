@@ -1,6 +1,6 @@
 # Clean-code pass
 
-Run this in each criterion's refactor step, with the tests green, over the code this criterion added or changed: `git diff HEAD`, plus each new file that `git ls-files --others --exclude-standard` lists, before you commit. Fix what you find, rerun the tests after each fix, and keep behavior the same. If you spot a bug in this criterion's own code, go back to Red: write a test that shows it, then fix it. A bug in code the ticket didn't write goes in the report.
+Run this in each criterion's refactor step, with the tests green, over the code this criterion added or changed: `git diff HEAD`, plus each new file that `git ls-files --others --exclude-standard` lists, before you commit. Fix what you find, rerun the tests after each fix, and keep behavior the same. If you spot a bug in this criterion's own code, go back to Red: write a test that shows it, then fix it, and record both runs under `TDD runs` against this criterion. A bug in code the ticket didn't write goes in the report.
 
 A rule in the repo's own standards files wins over this list when the two disagree.
 
@@ -28,7 +28,7 @@ A rule in the repo's own standards files wins over this list when the two disagr
 
 Simplify only the code the ticket touches, inside the files the approved plan names.
 
-- When the clean fix for the ticket's own code needs a new file or module, stop and ask: it changes the plan. Use `/codebase-design` for a new boundary the user approves.
+- When the clean fix for the ticket's own code needs a file the plan doesn't name, new or existing, stop and ask: it changes the plan. It's a hard stop in `SKILL.md`. Use `/codebase-design` for a new boundary the user approves.
 - When it needs restructuring outside the ticket's code, leave that code as it is and describe the restructure in the report as a follow-up.
 
 ## Credits
