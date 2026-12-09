@@ -1,0 +1,3 @@
+interface:
+  display_name: "Prove"
+  short_description: "Record before and after evidence for each acceptance criterion"
