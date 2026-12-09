@@ -33,17 +33,19 @@ Stop at the first gate that fails, say which, and hand off nothing.
    - the order you'll build the criteria in
 
    Wait for approval, and create no file until the user approves.
-3. **Open the evidence log.** Create `.artifacts/<slug>/evidence.md` in the worktree, where `<slug>` is the worktree's folder name, using the format in `AGENTS.md` ("Evidence log"), or append to it if it exists. Fill the header: task, ticket, branch, and base (`origin/main`, or the dependency's branch when stacked) with its commit. That commit, the **base SHA**, is where this branch starts: run `git fetch origin <base branch>`, then `git merge-base HEAD origin/<base branch>`. It stays the same when the base branch moves on, and changes only if this branch is rebased. Write the approved plan under `Plan`.
+3. **Open the evidence log.** Create `.artifacts/<slug>/evidence.md` in the worktree, where `<slug>` is the worktree's folder name, using the format in `AGENTS.md` ("Evidence log"), or append to it if it exists. Fill the header: task, ticket, branch, and base (`origin/main`, or the dependency's branch when stacked) with its commit. That commit, the **base SHA**, is where this branch starts: run `git fetch origin <base branch>`, then `git merge-base HEAD origin/<base branch>`. It stays the same when the base branch moves on, and changes only if this branch is rebased or a stacked dependency's branch is rewritten. Write the approved plan under `Plan`.
 
    Then record a baseline: on the base SHA, run the same commands step 5 runs, the repo's checks and the full test suite, and record the result under `Checks` as the baseline, with the base SHA. Name each failure: the test, the lint error, the file. A check that only looks at changed files, such as a link check on changed docs, passes at baseline. Run them where HEAD is the base:
    - in the worktree, if it has no commits past the base and no uncommitted changes other than the gitignored evidence log
-   - otherwise in a temporary checkout: `d=$(mktemp -d); echo "$d"; git worktree add --detach "$d" <base SHA>`, and keep the printed path. When the baseline is recorded, run `git worktree remove --force <that path>`, then `git worktree prune`.
+   - otherwise in a temporary checkout: `d=$(mktemp -d); echo "$d"; git worktree add --detach "$d" <base SHA>`, and keep the printed path. Run the checks there, but write the results to this worktree's evidence log. When the baseline is recorded, run `git worktree remove --force <that path>`, then `git worktree prune`.
 
    Install dependencies from the lockfile wherever the baseline runs, if the checks need them, so a missing install doesn't read as a failure.
 
    If the log already has a baseline for the same base SHA, keep it, along with any go-ahead recorded beside it.
 
    If anything fails on the base, stop before building: that's a hard stop. Name each failure, so the user can fix the base first or tell you to continue. The later skills need the checks to pass, so a red base will block the ticket at `/review-loop` unless it's fixed. If the user tells you to continue, write their go-ahead beside the baseline under `Checks`, naming the failures it covers, and go on. A recorded go-ahead for the same base SHA lifts this stop on later runs. The ticket still isn't done until the checks pass: step 6 reports it as not ready for `/prove`.
+
+   When `/implement` runs again on a branch with a recorded go-ahead, check whether `origin/<base branch>` now has the fix. If it does, keep the approved plan, rebase onto `origin/<base branch>`, record the new base SHA and a new baseline, and go straight to step 5.
 4. **Build each criterion, in order.** Use `/tdd` for each one:
    1. **Red.** Write one test through the criterion's seam. Run it and watch it fail for the reason the criterion names. Record the command, the failing output and `git rev-parse --short HEAD` under `TDD runs`.
    2. **Green.** Write the least code that passes it. Record the passing run the same way.
@@ -63,7 +65,8 @@ Stop, record why in the log (or only in the report, if the log isn't open yet), 
 - the code contradicts the ticket or the spec
 - a criterion needs a new dependency, or a change to a public API or data schema the ticket doesn't describe
 - the work grows past the ticket's criteria
-- the clean-code pass needs a change to a file the approved plan doesn't name, new or existing, including splitting a file past 1,000 lines
+- the clean-code pass needs a change to a file the approved plan doesn't name, new or existing
+- a change takes a file from under 1,000 lines to over it
 
 The user decides how to continue. Leave the criterion's status as it is.
 
