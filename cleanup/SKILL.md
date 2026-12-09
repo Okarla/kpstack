@@ -8,7 +8,7 @@ Remove the worktrees whose work is finished, and only those. A worktree is remov
 
 ## Steps
 
-1. **List.** From the main checkout's root (the first path in `git worktree list`), run `git worktree list --porcelain`. Note the main checkout and the worktree this session runs in (`git rev-parse --path-format=absolute --show-toplevel`). Both stay, whatever the checks say.
+1. **List.** First, before changing directory, record the worktree this session runs in: `git rev-parse --path-format=absolute --show-toplevel`. Then, from the main checkout's root (the first path in `git worktree list`), run `git worktree list --porcelain`. The main checkout and the session's worktree stay, whatever the checks say. So do worktrees marked `locked` or `prunable`; report them with that reason.
 2. **Sync.** `git fetch origin --prune`, so the checks see current remote branches. If it fails, stop and report the error: stale remote refs can make unpushed work look pushed.
 3. **Check.** Run every check in the reference against each other worktree, in order, and record the first one that fails. `gh` failing changes only check 2, as the reference says.
 4. **Remove.** For each worktree that passed every check:
@@ -16,7 +16,7 @@ Remove the worktrees whose work is finished, and only those. A worktree is remov
    2. `git branch -D <branch>`. `-D` is needed because squash merges make `-d` refuse; check 2 already showed the work is in `main` or the PR is closed.
 
    If either command fails, keep going with the next worktree and report the error against this one.
-5. **Find idle worktrees.** Among the kept worktrees, list as **idle** those with no PR (`gh pr list --head <branch> --state all` is empty) and no commit in the last 14 days (`git log -1 --format=%cr <branch>`). Idle worktrees stay: they may be a running agent or unfinished work. The user decides.
+5. **Find idle worktrees.** Among the kept worktrees, list as **idle** those with no PR (`gh pr list --head <branch> --state all` is empty) and no commit in the last 14 days (`git log -1 --format=%ct <branch>` is older than now minus 1209600 seconds). If `gh` fails, list them as "possibly idle" and say the PR check couldn't run. Idle worktrees stay: they may be a running agent or unfinished work. The user decides.
 6. **Report.**
    - **Removed:** path and branch of each.
    - **Kept:** path, branch and the first check that failed (for example "Clean: `.env` is ignored but present", "Pushed: 2 commits not on origin"). The main checkout and this session's worktree are listed as kept by rule.
