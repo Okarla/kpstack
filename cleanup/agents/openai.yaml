@@ -1,0 +1,5 @@
+interface:
+  display_name: "Cleanup"
+  short_description: "Remove worktrees whose work is merged and safe to drop"
+policy:
+  allow_implicit_invocation: false
