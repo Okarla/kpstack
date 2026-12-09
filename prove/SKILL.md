@@ -19,7 +19,7 @@ Run `git rev-parse --path-format=absolute --git-dir --git-common-dir` and `git b
 3. **Pick a capture for each criterion.** Use the way a user or caller meets the behavior: command output for a CLI, the HTTP response for an API, a screenshot for a UI. A test run counts only when the behavior has no runtime path outside tests. Video is optional; take it only when the user asks or a screenshot can't show the behavior.
 4. **Capture before.**
    - **Bug fix:** reproduce the failure on `origin/main`:
-     1. `git worktree add --detach "$(mktemp -d)/base" origin/main`
+     1. `git worktree add --detach "$(mktemp -d)" origin/main`, noting the path it used.
      2. Install dependencies there from the lockfile if the reproduction needs them.
      3. Run the capture, save its output, and label it with `git -C <that path> rev-parse --short HEAD`.
 
