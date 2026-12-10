@@ -47,7 +47,7 @@ npx skills add mattpocock/skills --skill code-review --skill codebase-design
 
 Without them the Build skills still work: each one says which skill is missing and follows written-out steps in its `references/` folder instead.
 
-kpstack ships its own `tdd`. If you installed Matt Pocock's `tdd` earlier, remove it so the two don't share a name.
+kpstack ships its own `tdd`. If you installed Matt Pocock's `tdd` globally, remove it with `npx skills remove --global tdd`, then install kpstack again. A global skill overrides a project skill with the same name, so while Matt Pocock's copy is installed, `/implement` uses it instead of kpstack's. That copy leaves refactoring out of the cycle and doesn't write to the evidence log.
 
 Then copy [`AGENTS.md`](AGENTS.md) into the root of the repo you want agents
 to work in and replace its "Checks in this repo" section. Claude Code reads

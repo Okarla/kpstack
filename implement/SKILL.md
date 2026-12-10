@@ -70,7 +70,7 @@ The user decides how to continue, except at a red baseline, which only a fix to 
 
 ## Missing companion skill
 
-`/codebase-design` is a companion skill that kpstack doesn't ship. If it isn't installed, say so, and follow [references/fallbacks.md](references/fallbacks.md) for that step. `/tdd` ships with kpstack.
+`/codebase-design` is a companion skill that kpstack doesn't ship. If it isn't installed, say so, and follow [references/fallbacks.md](references/fallbacks.md) for that step.
 
 ## Red flags
 
