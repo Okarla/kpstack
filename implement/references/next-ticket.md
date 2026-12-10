@@ -32,3 +32,7 @@ Tell the user:
 - the tickets that need a person
 
 Wait for the user to confirm, then continue with `/implement`'s entry gates for that ticket. If they name another ticket, use theirs.
+
+## 4. No ticket is ready
+
+Say that no ticket is ready, then list each open ticket with what it waits on: the dependency that hasn't merged, the open PR or worktree that covers it, or the person it needs. Stop there. Hand off nothing, and create no worktree.
