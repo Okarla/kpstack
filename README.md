@@ -17,6 +17,7 @@ Inspired by [michaelshimeles/rstack](https://github.com/michaelshimeles/rstack).
 | 4 | Isolate | `isolate` | kpstack, after rstack's `new-feature` |
 | 5 | Implement | `implement` | kpstack, after Matt Pocock's `implement` |
 | 5 | Test-first build | `tdd` | adapted from [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/engineering/tdd); `tests.md` and `mocking.md` unchanged, the cycle adds refactor and evidence log entries |
+| 5 | Module design | `codebase-design` | adapted from [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/engineering/codebase-design); `DEEPENING.md` unchanged, adds a kpstack section that keeps the project's architecture and hands the chosen design to `/implement`'s plan |
 | 6 | Prove | `prove` | kpstack, after rstack's `evidence-driven-testing` |
 | 7 | Review | `review-loop`, `code-review` | kpstack |
 | 8 | Open the PR | `open-pr` | kpstack |
@@ -32,21 +33,7 @@ review; a new feature runs all of them.
 npx skills add Okarla/kpstack
 ```
 
-### Companion skills
-
-The Build skills call one skill that kpstack doesn't ship. Install it for the full behavior:
-
-```bash
-npx skills add mattpocock/skills --skill codebase-design
-```
-
-| Skill | Used by | For |
-|---|---|---|
-| `codebase-design` | `implement` | choosing a new module boundary or interface |
-
-Without it `/implement` still works: it says the skill is missing and follows the steps in [`implement/references/fallbacks.md`](implement/references/fallbacks.md) instead.
-
-kpstack ships its own `tdd` and `code-review`. If you installed Matt Pocock's copies earlier, remove them with `npx skills remove tdd code-review`, adding `--global` if you installed them globally, then run `npx skills add Okarla/kpstack` again. In Claude Code, a global skill overrides a project skill with the same name, so while his global copies are installed, `/implement` and `/review-loop` use them instead of kpstack's. His `tdd` leaves refactoring out of the cycle and doesn't write to the evidence log, and his `code-review` doesn't label findings Required or Optional.
+kpstack ships its own `tdd`, `code-review` and `codebase-design`. If you installed Matt Pocock's copies earlier, remove them with `npx skills remove tdd code-review codebase-design`, adding `--global` if you installed them globally, then run `npx skills add Okarla/kpstack` again. In Claude Code, a global skill overrides a project skill with the same name, so while his global copies are installed, `/implement` and `/review-loop` use them instead of kpstack's. His `tdd` leaves refactoring out of the cycle and doesn't write to the evidence log, his `code-review` doesn't label findings Required or Optional, and his `codebase-design` has no kpstack section for `/implement`'s plan.
 
 Then copy [`AGENTS.md`](AGENTS.md) into the root of the repo you want agents
 to work in and replace its "Checks in this repo" section. Claude Code reads

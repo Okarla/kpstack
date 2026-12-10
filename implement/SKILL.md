@@ -27,6 +27,7 @@ Stop at the first gate that fails, say which, and hand off nothing.
 1. **Map the ticket onto the code.** Read the code each criterion touches, how similar behavior is built and tested, and the terms in `CONTEXT.md` and decisions in `docs/adr/` if the repo has them. The existing architecture wins. When a criterion needs a new module boundary or a shared operation, use `/codebase-design`.
 2. **Plan.** Before you plan, look for the simplest approach: one that extends an existing abstraction so fewer branches, flags and helpers are needed, over one that adds special cases. Stay inside the code the ticket touches; a restructure outside it goes in the report as a follow-up. Show the user:
    - the approach, and in a line why it's the simplest that fits
+   - the module and seam `/codebase-design` chose, and why, if it ran
    - each acceptance criterion, restated in a line
    - the seam that proves it, from the ticket's Proof section, and the existing test it follows
    - the files you expect to change
@@ -67,10 +68,6 @@ Stop, record why in the log (or only in the report, if the log isn't open yet), 
 - a change takes a file you write by hand from under 1,000 lines to over it (generated files and lockfiles don't count)
 
 The user decides how to continue, except at a red baseline, which only a fix to the base clears. Leave the criterion's status as it is.
-
-## Missing companion skill
-
-`/codebase-design` is a companion skill that kpstack doesn't ship. If it isn't installed, say so, and follow [references/fallbacks.md](references/fallbacks.md) for that step.
 
 ## Red flags
 
