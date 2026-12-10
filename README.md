@@ -172,10 +172,11 @@ Pass the issue number to `/implement` instead of a file path:
 - A dependency counts as merged when its issue was closed by a merged PR. An issue closed by hand doesn't count, and `/implement` stops and names it as blocking.
 - `/open-pr` writes `Closes #41` in the PR body, so merging the PR closes the issue and unblocks ticket 02.
 
-`/implement` builds one ticket per run and doesn't choose the order. Start
-with the tickets `/to-tickets` listed as ready. When a PR merges, the tickets
-that depended on it are ready, and `/implement` checks that before it starts.
-This needs the `gh` command installed and logged in.
+`/implement` builds one ticket per run. Run it with no argument and it picks
+the next ready ticket, the first in plan order, and asks before starting. When
+a PR merges, the tickets that depended on it are ready, and `/implement`
+checks that before it starts. This needs the `gh` command installed and
+logged in.
 
 ### Smaller tasks
 
