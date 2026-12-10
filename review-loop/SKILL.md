@@ -18,7 +18,7 @@ Run `git rev-parse --path-format=absolute --git-dir --git-common-dir` and `git b
 ## Steps
 
 1. **Set up.** Open `.artifacts/<slug>/evidence.md` (`<slug>` is the worktree's folder name), creating it in the `AGENTS.md` format if it's missing. The **base** is a branch name: `main`, or the dependency's branch when the log's header says this branch is stacked on it. Run `git fetch origin <base>` at the start of each round. Find the spec: the ticket the log or the latest commit names, and the spec that ticket links.
-2. **Review.** Run `/code-review` on `git diff origin/<base>...HEAD`, with the ticket and spec as its spec source. Label each finding Required or Optional.
+2. **Review.** Run `/code-review` with `origin/<base>` as its base and the ticket from step 1 as its spec source. If step 1 found no ticket, leave the spec source out, so `/code-review` searches further and asks the user. Pass "no spec" only when the log header has `Ticket: none`. When the user says the task has no ticket, write `Ticket: none` in the header, so later rounds don't ask again. `/code-review` labels each finding Required or Optional.
 3. **Weigh each finding.** Check it against the code before acting on it. For one that's wrong, record the evidence (the line, the command output, the spec line) and drop it. Code that is already correct stays as it is.
 4. **Fix.** Fix every Required finding that is within the ticket's scope. Fix an Optional one only when it is small and in scope, and never in round 5, where no review would follow; record the rest. A Required finding outside the ticket's scope is a hard stop: record it, and report it to the user.
 5. **Check and commit.** Run the repo's checks. If they fail and one more fix doesn't make them pass, stop: that's a hard stop, reported like an out-of-scope finding. Commit the fixes on the task branch, naming what each fixes; write each commit message with `/unslop`.
@@ -35,7 +35,6 @@ Run `git rev-parse --path-format=absolute --git-dir --git-common-dir` and `git b
 
 - The cap is 5 rounds. Raising it is the user's call.
 - The outcome line states what the last round's review found. A round that ended with fixes but no fresh review is not clean.
-- `/code-review` is a companion skill kpstack doesn't ship. Without it, say it's missing and review with [references/fallback-review.md](references/fallback-review.md).
 
 ## Red flags
 
