@@ -1,6 +1,6 @@
 ---
 name: codebase-design
-description: Use when a ticket needs a new module boundary, interface or shared operation, usually called by /implement or /tdd, or when the user wants to design or improve a module's interface, find deepening opportunities, decide where a seam goes, or make code more testable. Gives the deep-module vocabulary and records the chosen boundary in the evidence log.
+description: Use when a ticket needs a new module, interface, seam or shared operation, usually called by /implement or /tdd, or when the user wants to design or improve a module's interface, find deepening opportunities, decide where a seam goes, or make code more testable or AI-navigable. Gives the deep-module vocabulary and hands the chosen design back to the caller's plan.
 ---
 
 # Codebase Design
@@ -9,13 +9,17 @@ Design **deep modules**: a lot of behaviour behind a small interface, placed at 
 
 ## In kpstack
 
-The project's existing architecture wins, as `AGENTS.md` step 5 says. Read how the codebase already draws its modules before proposing a new one, and follow its services, repositories and transaction boundaries.
+The project's existing architecture wins, as the Implement step in `AGENTS.md` says. Read how the codebase already draws its modules before proposing a new one, and follow its services, repositories and transactions.
 
 - Keep business rules, what the product flow means, apart from operations: calling a provider, running a command, talking to the database.
 - Extract only an operation this ticket repeats, and name its concrete benefit first. One caller is no reason to extract.
 - Move one caller at a time, and run the checks under "Checks in this repo" in `AGENTS.md` before moving the next.
 
-Record the chosen module, its interface and seam, and the reason for them in the `Plan` section of `.artifacts/<slug>/evidence.md`, where `<slug>` is the worktree's folder name. `/implement` shows that plan to the user for approval.
+Give the caller the chosen module, its interface and seam, and the reason for them. This skill writes no file.
+
+- **Called from `/implement`:** the design goes into the plan the user approves. `/implement` then writes it to the `Plan` section of the evidence log.
+- **Called from `/tdd` during a build:** a new module or seam changes the approved plan, so stop and ask the user before building it.
+- **Called on its own:** give the design in the reply.
 
 ## Glossary
 
