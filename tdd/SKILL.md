@@ -23,7 +23,9 @@ See [tests.md](tests.md) for examples and [mocking.md](mocking.md) for when to m
 
 A **seam** is the public boundary you test at: the interface where you observe behavior without reaching inside. Tests live at seams, never against internals.
 
-**Test only at agreed seams.** Each criterion's seam comes from the ticket's Proof section and the plan the user approved in `/implement`. No test is written at a seam the plan doesn't name. If a criterion turns out to need a different seam, stop and ask before writing the test. When `/tdd` runs on its own, with no ticket or plan, agree the seams with the user before the first test, and keep the log at `.artifacts/<slug>/evidence.md` in the `AGENTS.md` format, where `<slug>` is the worktree's folder name. Create it if it's missing.
+**Test only at agreed seams.** Each criterion's seam comes from the ticket's Proof section and the plan the user approved in `/implement`. No test is written at a seam the plan doesn't name. If a criterion turns out to need a different seam, stop and ask before writing the test.
+
+When `/tdd` runs on its own, with no ticket or plan, agree the seams with the user before the first test, and keep the log at `.artifacts/<slug>/evidence.md` in the `AGENTS.md` format, where `<slug>` is the worktree's folder name. Create it if it's missing.
 
 When the shape of the interface is itself in question, such as how deep the module is or where the seam belongs, use `/codebase-design`.
 

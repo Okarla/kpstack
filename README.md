@@ -47,7 +47,7 @@ npx skills add mattpocock/skills --skill code-review --skill codebase-design
 
 Without them the Build skills still work: each one says which skill is missing and follows written-out steps in its `references/` folder instead.
 
-kpstack ships its own `tdd`. If you installed Matt Pocock's `tdd` globally, remove it with `npx skills remove --global tdd`, then run the install command above again. In Claude Code, a global skill overrides a project skill with the same name, so while Matt Pocock's copy is installed, `/implement` uses it instead of kpstack's. That copy leaves refactoring out of the cycle and doesn't write to the evidence log.
+kpstack ships its own `tdd`. If you installed Matt Pocock's `tdd` earlier, remove it with `npx skills remove tdd`, adding `--global` if you installed it globally, then run `npx skills add Okarla/kpstack` again. In Claude Code, a global skill overrides a project skill with the same name, so while a global copy of Matt Pocock's `tdd` is installed, `/implement` uses it instead of kpstack's. That copy leaves refactoring out of the cycle and doesn't write to the evidence log.
 
 Then copy [`AGENTS.md`](AGENTS.md) into the root of the repo you want agents
 to work in and replace its "Checks in this repo" section. Claude Code reads
