@@ -18,6 +18,8 @@ A ticket is **ready** when all of these hold:
 - **Not taken.** No open PR covers it: `gh pr list --state open --json number,body` finds no `Ticket: <path>` or `Closes #<n>` line for it. No worktree in `git worktree list` has an evidence log, `.artifacts/<slug>/evidence.md`, whose `Ticket:` line names it.
 - **Owned by an agent.** A ticket with `**Owner:** Human` needs a person. List it as needing a person and never pick it.
 
+Blocked tickets are the ones that aren't done or owned by a person but fail "Dependencies merged" or "Not taken". Note what blocks each one.
+
 ## 3. Pick and confirm
 
 The next ticket is the ready one that comes first in plan order: the lowest `NN` for local files, the lowest issue number for GitHub issues.
@@ -26,6 +28,7 @@ Tell the user:
 
 - the ticket you picked, and why: it's ready and first in plan order
 - the other ready tickets
+- the blocked tickets, each with what blocks it: a dependency that hasn't merged, an open PR or a worktree that already covers it. When a ticket's only blocker is a dependency with an open PR, say so, since the user can stack the ticket on that PR's branch.
 - the tickets that need a person
 
 Wait for the user to confirm, then continue with `/implement`'s entry gates for that ticket. If they name another ticket, use theirs.
