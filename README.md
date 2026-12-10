@@ -16,6 +16,7 @@ Inspired by [michaelshimeles/rstack](https://github.com/michaelshimeles/rstack).
 | 3 | Tickets | `to-tickets` | kpstack |
 | 4 | Isolate | `isolate` | kpstack, after rstack's `new-feature` |
 | 5 | Implement | `implement` | kpstack, after Matt Pocock's `implement` |
+| 5 | Test-first build | `tdd` | adapted from [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/engineering/tdd); `tests.md` and `mocking.md` unchanged, the cycle adds refactor and evidence log entries |
 | 6 | Prove | `prove` | kpstack, after rstack's `evidence-driven-testing` |
 | 7 | Review | `review-loop` | kpstack |
 | 8 | Open the PR | `open-pr` | kpstack |
@@ -33,19 +34,20 @@ npx skills add Okarla/kpstack
 
 ### Companion skills
 
-The Build skills call three skills that kpstack doesn't ship. Install them for the full behavior:
+The Build skills call two skills that kpstack doesn't ship. Install them for the full behavior:
 
 ```bash
-npx skills add mattpocock/skills --skill tdd --skill code-review --skill codebase-design
+npx skills add mattpocock/skills --skill code-review --skill codebase-design
 ```
 
 | Skill | Used by | For |
 |---|---|---|
-| `tdd` | `implement` | red, green, refactor for each acceptance criterion |
 | `codebase-design` | `implement` | choosing a new module boundary or interface |
 | `code-review` | `review-loop` | the standards and spec review each round |
 
 Without them the Build skills still work: each one says which skill is missing and follows written-out steps in its `references/` folder instead.
+
+kpstack ships its own `tdd`. If you installed Matt Pocock's `tdd` earlier, remove it with `npx skills remove tdd`, adding `--global` if you installed it globally, then run `npx skills add Okarla/kpstack` again. In Claude Code, a global skill overrides a project skill with the same name, so while a global copy of Matt Pocock's `tdd` is installed, `/implement` uses it instead of kpstack's. That copy leaves refactoring out of the cycle and doesn't write to the evidence log.
 
 Then copy [`AGENTS.md`](AGENTS.md) into the root of the repo you want agents
 to work in and replace its "Checks in this repo" section. Claude Code reads
