@@ -13,12 +13,12 @@ The project's existing architecture wins, as the Implement step in `AGENTS.md` s
 
 - Keep business rules, what the product flow means, apart from operations: calling a provider, running a command, talking to the database.
 - Extract only an operation this ticket repeats, and name its concrete benefit first. One caller is no reason to extract.
-- Move one caller at a time, and run the checks under "Checks in this repo" in `AGENTS.md` before moving the next.
+- Order the plan so callers move one at a time, with the checks under "Checks in this repo" in `AGENTS.md` run between moves.
 
 Give the caller the chosen module, its interface and seam, and the reason for them. This skill writes no file.
 
 - **Called from `/implement`:** the design goes into the plan the user approves. `/implement` then writes it to the `Plan` section of the evidence log.
-- **Called from `/tdd` during a build:** a new module or seam changes the approved plan, so stop and ask the user before building it.
+- **Called from `/tdd` during a build:** a new module or seam changes the approved plan or the agreed seams, so stop and ask the user before building it.
 - **Called on its own:** give the design in the reply.
 
 ## Glossary
