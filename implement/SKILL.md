@@ -68,10 +68,6 @@ Stop, record why in the log (or only in the report, if the log isn't open yet), 
 
 The user decides how to continue, except at a red baseline, which only a fix to the base clears. Leave the criterion's status as it is.
 
-## Missing companion skill
-
-`/codebase-design` is a companion skill that kpstack doesn't ship. If it isn't installed, say so, and follow [references/fallbacks.md](references/fallbacks.md) for that step.
-
 ## Red flags
 
 | Thought | Reality |
