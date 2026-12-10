@@ -9,7 +9,7 @@ Each cycle takes one acceptance criterion from a failing test to clean, passing 
 
 - its test went red for the reason the criterion names, then green
 - the refactor left it green
-- both runs are in the evidence log with their commit SHA
+- both runs and the refactor note are in the evidence log with their commit SHA
 
 Before the first cycle, read `CONTEXT.md`, if the repo has one, so test names match the project's domain language, and respect the decisions in `docs/adr/` for the area you're touching.
 
@@ -23,7 +23,7 @@ See [tests.md](tests.md) for examples and [mocking.md](mocking.md) for when to m
 
 A **seam** is the public boundary you test at: the interface where you observe behavior without reaching inside. Tests live at seams, never against internals.
 
-**Test only at agreed seams.** Each criterion's seam comes from the ticket's Proof section and the plan the user approved in `/implement`. No test is written at a seam the plan doesn't name. If a criterion turns out to need a different seam, stop and ask before writing the test. When `/tdd` runs on its own, with no ticket or plan, agree the seams with the user before the first test.
+**Test only at agreed seams.** Each criterion's seam comes from the ticket's Proof section and the plan the user approved in `/implement`. No test is written at a seam the plan doesn't name. If a criterion turns out to need a different seam, stop and ask before writing the test. When `/tdd` runs on its own, with no ticket or plan, agree the seams with the user before the first test, and keep the log at `.artifacts/<slug>/evidence.md` in the `AGENTS.md` format, where `<slug>` is the worktree's folder name. Create it if it's missing.
 
 When the shape of the interface is itself in question, such as how deep the module is or where the seam belongs, use `/codebase-design`.
 
@@ -36,7 +36,7 @@ Run one cycle per criterion, in the plan's order.
 3. **Refactor.** With the tests green, run the clean-code pass in `/implement`'s [references/clean-code.md](../implement/references/clean-code.md) over this criterion's diff. If `/implement` isn't installed next to this skill, clean up the diff yourself: cut comments that restate the code, dead code and duplicated logic, and move any special case bolted onto a shared path into the code that owns it. Behavior stays the same. Run the tests after each change, and note under the green run what the pass changed, or that it changed nothing.
 4. **Check and commit.** Run the type checker and the touched test files. Commit with the criterion in the message, such as `AC-3: ...`, and add the commit's SHA next to the green run.
 
-After the last criterion, run the checks under "Checks in this repo" in `AGENTS.md` on the final commit. `/implement` does this in its final checks step.
+When `/tdd` runs on its own, run the checks under "Checks in this repo" in `AGENTS.md` on the final commit after the last criterion. Under `/implement`, its final checks step runs them instead.
 
 A criterion with no automated seam, such as a docs change or an agent skill, still goes red then green. Run the check or scenario the ticket names before the change, where it fails, and after, where it passes.
 
