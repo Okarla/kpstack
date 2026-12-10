@@ -21,7 +21,7 @@ A change can pass one axis and fail the other, so each axis gets its own reviewe
 2. **Find the spec.** Take the first source that exists:
    1. the spec source the caller passed
    2. the `Ticket:` line in the evidence log header
-   3. a `Ticket: <path>` or `Closes #<n>` line in the commit messages, or in the body of the branch's PR (`gh pr view --json body`)
+   3. a `Ticket: <path>` or `Closes #<n>` line in the commit messages, or in the body of the branch's PR (`gh pr view --json body`). If `gh` fails or the branch has no PR, go on to the next source
    4. a file under `docs/tickets/` or `docs/specs/`, in any subfolder, whose name contains the branch's slug, the part after `<type>/`
 
    Read a ticket file whole. Read an issue with `gh issue view <n> --comments`. Then read the spec the ticket links. If the evidence log has a `Plan` section, read it too: the criteria the user approved there win over the ticket's where they differ. If none of these sources exist, ask the user. When the caller passed "no spec", or the user says there is none, skip the Spec review, report "no spec" under its heading, and run only the Standards review.
@@ -35,7 +35,7 @@ A change can pass one axis and fail the other, so each axis gets its own reviewe
 
 ## Spec brief
 
-> Check the diff against the ticket's acceptance criteria. For each criterion, say whether it is implemented, partly implemented, implemented wrong, or missing, and quote it. A criterion that is partly implemented, implemented wrong or missing is Required. So is a broken "Must not" criterion. Then list behavior in the diff that no criterion asked for; it is Optional unless it changes a public API, a data schema or a dependency the ticket doesn't mention, which is Required. Give each finding in the finding format. Under 400 words. Edit nothing.
+> Check the diff against the ticket's acceptance criteria. Where the approved Plan differs from the ticket, check against the Plan. For each criterion, say whether it is implemented, partly implemented, implemented wrong, or missing, and quote it. A criterion that is partly implemented, implemented wrong or missing is Required. So is a broken "Must not" criterion. Then list behavior in the diff that no criterion asked for; it is Optional unless it changes a public API, a data schema or a dependency the ticket doesn't mention, which is Required. Give each finding in the finding format. Under 400 words. Edit nothing.
 
 ## Standards brief
 
