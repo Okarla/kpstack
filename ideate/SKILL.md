@@ -7,7 +7,7 @@ Interview the user until you both understand the idea the same way. You build wh
 
 ## In your own words
 
-Before the first question, restate in your own words what you think the user's goals are and what problem they're trying to solve, as a few short bullets, one per goal or problem. Then ask what's wrong or missing, with no guess of your own, and fix your understanding before you ask about scope. Do it again before writing the brief, so any drift during the interview gets caught before it's written down.
+Before the first question, restate in your own words what you think the user's goals are and what problem they're trying to solve, as a few short bullets, one per goal or problem. Then ask what's wrong or missing, with no recommendation of your own (no guess, no `➡️` line), and fix your understanding before you ask about scope. Do it again before writing the brief, so any drift during the interview gets caught before it's written down.
 
 ## The phases
 
@@ -34,7 +34,7 @@ Ask exactly one question per turn, then wait. Never batch questions.
 
 **Show progress.** Start every message in a phase with a progress line: one filled block per phase reached, the phase number out of 7, and the phase's name as shown in "The phases". A play-back shows the phase it plays back. The opening restatement comes before phase 1 and has none. When an idea splits into several projects, the progress line starts again at 1/7 for each one. For example, a question in phase 3 starts with `▰▰▰▱▱▱▱ 3/7 · What it does`.
 
-**Recommend an answer to every question.** End each `❓` question with your recommendation and its reason in one line, based on what you know about the user and the project. In phases 2 to 4 the answer is theirs, so `My guess` is how you word the recommendation there. Build it from what they've said and what you found, and ask them to correct it or say it in their own words. Only the user can confirm these answers. Phase 1, and from phase 5 on any decision with nameable choices, gets the choices, what each trades off, and your recommendation. When you ask what's wrong or missing after a restatement or a play-back, give no guess. That check exists to catch what you got wrong.
+**Recommend an answer to every question.** End each `❓` question with your recommendation and its reason in one line, based on what you know about the user and the project. In phases 2 to 4 the answer is theirs, so `My guess` is how you word the recommendation there. Build it from what they've said and what you found, and ask them to correct it or say it in their own words. Only the user can confirm these answers. Phase 1, and from phase 5 on any decision with nameable choices, gets the choices, what each trades off, and your recommendation. When you ask what's wrong or missing after a restatement or a play-back, give no recommendation, neither a `My guess` nor a `➡️` line. That check exists to catch what you got wrong.
 
 ```
 ▰▰▱▱▱▱▱ 2/7 · Why
@@ -67,7 +67,7 @@ Ask exactly one question per turn, then wait. Never batch questions.
 
 ## Play it back
 
-At the end of each phase, list what you now understand of it as short bullets, one per point, then ask what's wrong or missing, with no guess of your own, before starting the next phase. Only what they said goes in as theirs; anything you filled in goes in as your proposal, with your reason.
+At the end of each phase, list what you now understand of it as short bullets, one per point, then ask what's wrong or missing, with no recommendation of your own (no guess, no `➡️` line), before starting the next phase. Only what they said goes in as theirs; anything you filled in goes in as your proposal, with your reason.
 
 ## The idea brief
 
@@ -108,7 +108,7 @@ The interview is done when every phase is covered and nothing is silently assume
 
 ## Save the brief
 
-Once the user approves the brief, save it as `docs/ideas/<name>.md` at the repo root, where `<name>` is the idea's name in kebab-case. Create `docs/ideas/` if it doesn't exist. If the file already exists, ask before overwriting it. Write the approved brief exactly as shown, without the progress line, then tell the user the path.
+Once the user approves the brief, save it as `docs/ideas/<name>.md` at the repo root, where `<name>` is the idea's name in kebab-case. Create `docs/ideas/` if it doesn't exist. If the file already exists, ask before overwriting it. Write only the brief, from `# Idea brief:` on, exactly as approved and without the progress line. Then tell the user the path.
 
 Then suggest `/to-spec` with the saved brief as its input.
 
@@ -120,7 +120,7 @@ Nothing gets built until the user approves the idea brief. Saving the approved b
 
 | Thought | Reality |
 |---|---|
-| "I'll leave the question open" | Give your recommendation, worded as `My guess` in phases 2 to 4. A bare question leaves all the work to the user. |
+| "I'll leave the question open" | Give your recommendation, worded as `My guess` in phases 2 to 4. The what's-wrong check after a restatement or play-back is the exception. A bare question leaves all the work to the user. |
 | "They didn't object to my guess, so it's their answer" | A guess is a proposal. It goes in as theirs only when they confirm it. |
 | "I'll ask two quick questions together" | One question per turn. |
 | "I'll fill in a sensible default" | Fine, but say it out loud. A default they never heard is one they couldn't reject. |
