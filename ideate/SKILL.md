@@ -108,7 +108,7 @@ The interview is done when every phase is covered and nothing is silently assume
 
 ## Save the brief
 
-Once the user approves the brief, save it as `docs/ideas/<name>.md` at the repo root, where `<name>` is the idea's name in kebab-case. Create `docs/ideas/` if it doesn't exist. If the file already exists, ask before overwriting it. Write the approved brief exactly as shown, then tell the user the path.
+Once the user approves the brief, save it as `docs/ideas/<name>.md` at the repo root, where `<name>` is the idea's name in kebab-case. Create `docs/ideas/` if it doesn't exist. If the file already exists, ask before overwriting it. Write the approved brief exactly as shown, without the progress line, then tell the user the path.
 
 Then suggest `/to-spec` with the saved brief as its input.
 
