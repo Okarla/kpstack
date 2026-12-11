@@ -30,15 +30,21 @@ If the user changes the tier mid-interview, say which phase 5 details you're add
 
 Ask exactly one question per turn, then wait. Never batch questions.
 
+**Show progress.** Start every question message with a progress line: one filled block per phase reached, the phase number out of 7, and its name in plain words. The names are Size, Why, What it does, Limits, Details, How to build and Summary. For example, a question in phase 3 starts with `▰▰▰▱▱▱▱ 3/7 · What it does`.
+
 **Describe first, then options.** In phases 2 to 4, ask open questions with nothing to pick from: the user's own words carry intent your options can't. From phase 5 on, once you know why they want it, a decision with nameable choices gets the choices, what each trades off, and your pick.
 
 ```
+▰▰▱▱▱▱▱ 2/7 · Why
+
 ❓ **<title>**: <one question>
 
 <what the answer changes about what gets built>
 ```
 
 ```
+▰▰▰▰▰▱▱ 5/7 · Details
+
 ❓ **<title>**: <one question>
 
 - **<choice>:** <what it trades off>
@@ -51,7 +57,7 @@ Ask exactly one question per turn, then wait. Never batch questions.
 
 **Make each question specific.** Build it on their last answer or on something you found, so it helps them think through a consequence or case they may have missed. If an answer is vague or contradicts an earlier one, follow up before moving on. Within a phase, ask the question whose answer settles the most others first.
 
-**Use their words.** Plain language, matching their vocabulary. Never say process words like "phase" or "frontier" to the user, and never quote this skill.
+**Use their words.** Plain language, matching their vocabulary. Never say process words like "phase" or "frontier" to the user, and never quote this skill. The progress line is the one exception: it shows the phase names listed under "Show progress".
 
 **Facts are yours, decisions are theirs.** When a question needs a fact from the environment (files, tools, existing code), look it up yourself or dispatch a sub-agent; don't ask the user. While a lookup runs, ask something that doesn't depend on it.
 
