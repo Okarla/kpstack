@@ -34,7 +34,7 @@ Ask exactly one question per turn, then wait. Never batch questions.
 
 **Show progress.** Start every message in a phase with a progress line: one filled block per phase reached, the phase number out of 7, and the phase's name as shown in "The phases". A play-back shows the phase it plays back. The opening restatement comes before phase 1 and has none. When an idea splits into several projects, the progress line starts again at 1/7 for each one. For example, a question in phase 3 starts with `▰▰▰▱▱▱▱ 3/7 · What it does`.
 
-**Recommend an answer to every question.** End each `❓` question with your recommended answer and its reason in one line, based on what you know about the user and the project. In phases 2 to 4 the answer is theirs: give it as `My guess`, from what they've said and what you found, and ask them to correct it or say it in their own words. Only the user can confirm these answers. Phase 1, and from phase 5 on any decision with nameable choices, gets the choices, what each trades off, and your pick. When you ask what's wrong or missing after a restatement or a play-back, give no guess. That check exists to catch what you got wrong.
+**Recommend an answer to every question.** End each `❓` question with your recommendation and its reason in one line, based on what you know about the user and the project. In phases 2 to 4 the answer is theirs, so `My guess` is how you word the recommendation there. Build it from what they've said and what you found, and ask them to correct it or say it in their own words. Only the user can confirm these answers. Phase 1, and from phase 5 on any decision with nameable choices, gets the choices, what each trades off, and your recommendation. When you ask what's wrong or missing after a restatement or a play-back, give no guess. That check exists to catch what you got wrong.
 
 ```
 ▰▰▱▱▱▱▱ 2/7 · Why
@@ -54,7 +54,7 @@ Ask exactly one question per turn, then wait. Never batch questions.
 - **<choice>:** <what it trades off>
 - **<choice>:** <what it trades off>
 
-➡️ <your pick, and why in one line>
+➡️ <your recommendation, and why in one line>
 ```
 
 **Only ask what changes the build.** Ask only when the answer would change what gets built and neither the request nor the project answers it. Otherwise, state your call and your reason as a proposal they can correct, and record it under "My calls" in the brief. If the user says "you decide" or "skip", do the same.
@@ -120,7 +120,7 @@ Nothing gets built until the user approves the idea brief. Saving the approved b
 
 | Thought | Reality |
 |---|---|
-| "I'll leave the question open" | Give your recommendation, or in phases 2 to 4 your guess. A bare question leaves all the work to the user. |
+| "I'll leave the question open" | Give your recommendation, worded as `My guess` in phases 2 to 4. A bare question leaves all the work to the user. |
 | "They didn't object to my guess, so it's their answer" | A guess is a proposal. It goes in as theirs only when they confirm it. |
 | "I'll ask two quick questions together" | One question per turn. |
 | "I'll fill in a sensible default" | Fine, but say it out loud. A default they never heard is one they couldn't reject. |
