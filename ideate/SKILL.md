@@ -11,18 +11,18 @@ Before the first question, restate in your own words what you think the user's g
 
 ## The phases
 
-Every idea goes through the same phases, in this order. A phase can be short, but never skip one. The tier (phase 1) sets how deep phase 5 goes.
+Every idea goes through the same phases, in this order. The name in brackets is what the user sees in the progress line. A phase can be short, but never skip one. The tier (phase 1) sets how deep phase 5 goes.
 
-1. **Scope.** Is this a POC, an MVP, or production? This is the only question that starts with fixed choices.
-2. **Why.** Why they want it, why now, and what success looks like to them.
-3. **What.** Who uses it and what they do with it: the core flow, in their words.
-4. **Boundaries.** Goals, non-goals, and anti-goals: what would make it a failure even if it technically works.
-5. **Depth.** The details the tier calls for:
+1. **Scope** (shown as Size). Is this a POC, an MVP, or production? This is the only question that starts with fixed choices.
+2. **Why** (shown as Why). Why they want it, why now, and what success looks like to them.
+3. **What** (shown as What it does). Who uses it and what they do with it: the core flow, in their words.
+4. **Boundaries** (shown as Limits). Goals, non-goals, and anti-goals: what would make it a failure even if it technically works.
+5. **Depth** (shown as Details). The details the tier calls for:
    - **POC:** the question it must answer, the smallest thing that answers it, what can be faked or hardcoded, the timebox.
    - **MVP:** everything in POC, plus who the first users are, which data must persist, basic auth and privacy.
    - **Production:** everything in MVP, plus scale and performance, security and compliance, reliability and monitoring, rollout and migration, who owns it, cost.
-6. **Approach.** In a message of its own, lay out the two or three real ways to build it, each concrete enough to picture, with what it trades off. Drop any that work against the why. Recommend one, say why, and let the user pick. If there's genuinely one sensible way, say so and explain why the others don't fit.
-7. **Brief.** Restate the goals and the problem in your own words, then write the idea brief (below), get it approved, and save it.
+6. **Approach** (shown as How to build). In a message of its own, lay out the two or three real ways to build it, each concrete enough to picture, with what it trades off. Drop any that work against the why. Recommend one, say why, and let the user pick. If there's genuinely one sensible way, say so and explain why the others don't fit.
+7. **Brief** (shown as Summary). Restate the goals and the problem in your own words, then write the idea brief (below), get it approved, and save it.
 
 If the user changes the tier mid-interview, say which phase 5 details you're adding or dropping. If phase 3 shows the idea is really several independent projects, say so, agree on an order, and run ideation on one at a time.
 
@@ -30,11 +30,11 @@ If the user changes the tier mid-interview, say which phase 5 details you're add
 
 Ask exactly one question per turn, then wait. Never batch questions.
 
-**Write in bullets.** Everything you write to the user is short bullets, one idea each, in place of paragraphs. That covers restatements, the lines under a question, play-backs and the brief. Long sentences tire the reader.
+**Write in bullets.** Everything you write to the user is short bullets, one idea each, in place of paragraphs. That covers restatements, the lines under a question, play-backs and the brief. The fixed lines of the templates below stay as they are: the progress line, the question and the recommendation. Long sentences tire the reader.
 
-**Show progress.** Start every question message with a progress line: one filled block per phase reached, the phase number out of 7, and its name in plain words. The names are Size, Why, What it does, Limits, Details, How to build and Summary. For example, a question in phase 3 starts with `▰▰▰▱▱▱▱ 3/7 · What it does`.
+**Show progress.** Start every message in a phase with a progress line: one filled block per phase reached, the phase number out of 7, and the phase's name as shown in "The phases". A play-back shows the phase it plays back. The opening restatement comes before phase 1 and has none. For example, a question in phase 3 starts with `▰▰▰▱▱▱▱ 3/7 · What it does`.
 
-**Recommend an answer to every question.** End each question with your recommended answer and its reason in one line, based on what you know about the user and the project. In phases 2 to 4 the answer is theirs: give it as `My guess`, from what they've said and what you found, and ask them to correct it or say it in their own words. From phase 5 on, a decision with nameable choices gets the choices, what each trades off, and your pick.
+**Recommend an answer to every question.** End each question with your recommended answer and its reason in one line, based on what you know about the user and the project. In phases 2 to 4 the answer is theirs: give it as `My guess`, from what they've said and what you found, and ask them to correct it or say it in their own words. Being able to guess doesn't settle these questions. Only the user can confirm why they want something. Phase 1, and from phase 5 on any decision with nameable choices, gets the choices, what each trades off, and your pick.
 
 ```
 ▰▰▱▱▱▱▱ 2/7 · Why
@@ -61,13 +61,13 @@ Ask exactly one question per turn, then wait. Never batch questions.
 
 **Make each question specific.** Build it on their last answer or on something you found, so it helps them think through a consequence or case they may have missed. If an answer is vague or contradicts an earlier one, follow up before moving on. Within a phase, ask the question whose answer settles the most others first.
 
-**Use their words.** Plain language, matching their vocabulary. Never say process words like "phase" or "frontier" to the user, and never quote this skill. The progress line is the one exception: it shows the phase names listed under "Show progress".
+**Use their words.** Plain language, matching their vocabulary. Never say process words like "phase" or "frontier" to the user, and never quote this skill. The progress line is the one exception: it shows the names in brackets under "The phases".
 
 **Facts are yours, decisions are theirs.** When a question needs a fact from the environment (files, tools, existing code), look it up yourself or dispatch a sub-agent; don't ask the user. While a lookup runs, ask something that doesn't depend on it.
 
 ## Play it back
 
-At the end of each phase, list what you now understand of it as short bullets, at most eight, then ask what's wrong or missing before starting the next phase. Only what they said goes in as theirs; anything you filled in goes in as your proposal, with your reason.
+At the end of each phase, list what you now understand of it as short bullets, one per point, then ask what's wrong or missing before starting the next phase. Only what they said goes in as theirs; anything you filled in goes in as your proposal, with your reason.
 
 ## The idea brief
 
