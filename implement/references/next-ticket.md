@@ -17,9 +17,9 @@ A ticket is **ready** when all of these hold:
 
 - **Not done.** A local ticket is done when a merged PR's body has its `Ticket:` line, checked the same way as a file-ticket dependency in [dependencies.md](dependencies.md). An issue is done when it's closed.
 - **Dependencies merged.** Every ticket under "Depends on" has merged, checked with [dependencies.md](dependencies.md).
-- **Not taken.** No open PR covers it: `gh pr list --state open --limit 200 --json number,body` finds no `Ticket: <path>` or `Closes #<n>` line for it. If exactly 200 PRs come back, say the list may be cut off. No worktree in `git worktree list` covers it:
+- **Not taken.** No open PR covers it: `gh pr list --state open --limit 200 --json number,body` finds no `Ticket: <path>` line for it, and no closing keyword such as `Closes #<n>`, `Fixes #<n>` or `Resolves #<n>`. If exactly 200 PRs come back, say the list may be cut off. No worktree in `git worktree list` covers it:
   - its evidence log, `.artifacts/<slug>/evidence.md`, has no `Ticket:` line naming it
-  - for a local ticket, its branch, whatever its type, isn't `<type>/<slug>` or `<type>/<slug>-N`, where `<slug>` is the file name without `NN-`
+  - for a local ticket, its branch, whatever its type, isn't `<type>/<slug>` or `<type>/<slug>-N`, where `<slug>` is the file name without `NN-`. Check remote branches too, with `git branch -r` after `git fetch origin --prune`, since `/isolate` treats a pushed branch as taken.
   - for an issue, its branch name doesn't share the key words of the issue title, since `/isolate` shortens the title by judgment
 
   A worktree `/isolate` created whose plan is still waiting for approval has its branch but no log yet. When such a worktree might cover the ticket and you can't tell, list it and ask the user.
@@ -40,8 +40,8 @@ Tell the user:
 - the blocked tickets, each with what blocks it: a dependency that hasn't merged, an open PR or a worktree that already covers it. When a ticket's only blocker is a dependency with an open PR, say so, since the user can stack the ticket on that PR's branch.
 - the tickets that need a person
 
-Wait for the user to confirm, then continue with `/implement`'s entry gates for that ticket. If they name another ticket, use theirs.
+Wait for the user to confirm. Then run "Not taken" again for the confirmed ticket, since another session may have started on it while you waited. If it's now taken, say so and stop. Otherwise continue with `/implement`'s entry gates for that ticket. If the user names another ticket, check and use theirs.
 
 ## 4. No ticket is ready
 
-Say that no ticket is ready, then list each open ticket with what it waits on: the dependency that hasn't merged, the open PR or worktree that covers it, or the person it needs. Stop there. Hand off nothing, and create no worktree.
+Say that no ticket is ready, then list each open ticket with what it waits on: the dependency that hasn't merged, the open PR or worktree that covers it, or the person it needs. When a ticket's only blocker is a dependency with an open PR, say the user can stack it on that PR's branch; `/isolate` always branches from `origin/main`, so the user creates the stacked branch. Stop there. Hand off nothing, and create no worktree.
