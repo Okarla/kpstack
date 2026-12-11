@@ -1,6 +1,6 @@
 ---
 name: implement
-description: Use when a ready ticket should become committed, tested code. Runs /isolate first to set up or confirm the ticket's worktree, checks the ticket's dependencies merged, waits for approval of a plan, then builds each acceptance criterion test-first and records the runs in the evidence log.
+description: Use when a ready ticket should become committed, tested code. With no ticket given, it picks the next ready one and asks before starting. Runs /isolate first to set up or confirm the ticket's worktree, checks the ticket's dependencies merged, waits for approval of a plan, then builds each acceptance criterion test-first and records the runs in the evidence log.
 disable-model-invocation: true
 ---
 
@@ -10,7 +10,7 @@ Turn one ticket into committed, tested code on the task's branch. The work is **
 
 A ticket reference: a ticket file (`docs/tickets/<name>/NN-<slug>.md`) or a GitHub issue number. Read the whole ticket, and the spec it links. For an issue, read it with `gh issue view <n> --comments`. Say the ticket's title before you start.
 
-If the user gives no ticket and no description of the change, ask for one, or suggest `/to-tickets`. For a small change, such as a bug fix, build from the user's description and a plan in the conversation, and mark each criterion you write as yours so the user checks it.
+If the user gives no ticket and no description of the change, pick the next ready ticket with [references/next-ticket.md](references/next-ticket.md), and wait for the user to confirm it. For a small change, such as a bug fix, build from the user's description and a plan in the conversation, and mark each criterion you write as yours so the user checks it.
 
 ## Entry gates
 
