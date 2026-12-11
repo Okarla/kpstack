@@ -7,13 +7,13 @@ Interview the user until you both understand the idea the same way. You build wh
 
 ## In your own words
 
-Before the first question, restate in your own words what you think the user's goals are and what problem they're trying to solve, as three or four short bullets. Then ask what's wrong or missing, and fix your understanding before you ask about scope. Do it again before writing the brief, so any drift during the interview gets caught before it's written down.
+Before the first question, restate in your own words what you think the user's goals are and what problem they're trying to solve, as a few short bullets, one per goal or problem. Then ask what's wrong or missing, and fix your understanding before you ask about scope. Do it again before writing the brief, so any drift during the interview gets caught before it's written down.
 
 ## The phases
 
-Every idea goes through the same phases, in this order. The name in brackets is what the user sees in the progress line. A phase can be short, but never skip one. The tier (phase 1) sets how deep phase 5 goes.
+Every idea goes through the same phases, in this order. The name after "shown as" is what the user sees in the progress line. A phase can be short, but never skip one. The tier (phase 1) sets how deep phase 5 goes.
 
-1. **Scope** (shown as Size). Is this a POC, an MVP, or production? This is the only question that starts with fixed choices.
+1. **Scope** (shown as Size). Is this a POC, an MVP, or production? This question starts with fixed choices.
 2. **Why** (shown as Why). Why they want it, why now, and what success looks like to them.
 3. **What** (shown as What it does). Who uses it and what they do with it: the core flow, in their words.
 4. **Boundaries** (shown as Limits). Goals, non-goals, and anti-goals: what would make it a failure even if it technically works.
@@ -32,9 +32,9 @@ Ask exactly one question per turn, then wait. Never batch questions.
 
 **Write in bullets.** Everything you write to the user is short bullets, one idea each, in place of paragraphs. That covers restatements, the lines under a question, play-backs and the brief. The fixed lines of the templates below stay as they are: the progress line, the question and the recommendation. Long sentences tire the reader.
 
-**Show progress.** Start every message in a phase with a progress line: one filled block per phase reached, the phase number out of 7, and the phase's name as shown in "The phases". A play-back shows the phase it plays back. The opening restatement comes before phase 1 and has none. For example, a question in phase 3 starts with `▰▰▰▱▱▱▱ 3/7 · What it does`.
+**Show progress.** Start every message in a phase with a progress line: one filled block per phase reached, the phase number out of 7, and the phase's name as shown in "The phases". A play-back shows the phase it plays back. The opening restatement comes before phase 1 and has none. When an idea splits into several projects, the progress line starts again at 1/7 for each one. For example, a question in phase 3 starts with `▰▰▰▱▱▱▱ 3/7 · What it does`.
 
-**Recommend an answer to every question.** End each question with your recommended answer and its reason in one line, based on what you know about the user and the project. In phases 2 to 4 the answer is theirs: give it as `My guess`, from what they've said and what you found, and ask them to correct it or say it in their own words. Being able to guess doesn't settle these questions. Only the user can confirm why they want something. Phase 1, and from phase 5 on any decision with nameable choices, gets the choices, what each trades off, and your pick.
+**Recommend an answer to every question.** End each `❓` question with your recommended answer and its reason in one line, based on what you know about the user and the project. In phases 2 to 4 the answer is theirs: give it as `My guess`, from what they've said and what you found, and ask them to correct it or say it in their own words. Being able to guess doesn't settle these questions. Only the user can confirm these answers. Phase 1, and from phase 5 on any decision with nameable choices, gets the choices, what each trades off, and your pick. When you ask what's wrong or missing after a restatement or a play-back, give no guess. That check exists to catch what you got wrong.
 
 ```
 ▰▰▱▱▱▱▱ 2/7 · Why
@@ -61,7 +61,7 @@ Ask exactly one question per turn, then wait. Never batch questions.
 
 **Make each question specific.** Build it on their last answer or on something you found, so it helps them think through a consequence or case they may have missed. If an answer is vague or contradicts an earlier one, follow up before moving on. Within a phase, ask the question whose answer settles the most others first.
 
-**Use their words.** Plain language, matching their vocabulary. Never say process words like "phase" or "frontier" to the user, and never quote this skill. The progress line is the one exception: it shows the names in brackets under "The phases".
+**Use their words.** Plain language, matching their vocabulary. Never say process words like "phase" or "frontier" to the user, and never quote this skill. The progress line is the one exception: it shows the names after "shown as" under "The phases".
 
 **Facts are yours, decisions are theirs.** When a question needs a fact from the environment (files, tools, existing code), look it up yourself or dispatch a sub-agent; don't ask the user. While a lookup runs, ask something that doesn't depend on it.
 
