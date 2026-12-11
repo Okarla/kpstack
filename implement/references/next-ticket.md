@@ -5,20 +5,24 @@ Use this when `/implement` runs with no ticket and no description of a change. I
 ## 1. Find the tickets
 
 - **Local files:** every `docs/tickets/<name>/NN-<slug>.md` at the repo root.
-- **GitHub issues:** every open issue whose body has a `**Spec:**` line, which the ticket template puts on every ticket: `gh issue list --state open --limit 200 --json number,title,body`. If `gh` fails, say so and use local files only.
+- **GitHub issues:** every open issue whose body has a `**Spec:**` line, which the ticket template puts on every ticket: `gh issue list --state open --limit 200 --json number,title,body`. If exactly 200 come back, say the list may be cut off.
 
-Group the tickets by the spec their `**Spec:**` line names. If open tickets come from more than one spec, list each spec with its count of ready tickets and ask the user which one to work on. If there are no tickets at all, say so and suggest `/to-tickets`.
+If there are no tickets at all, say so and suggest `/to-tickets`.
+
+**When `gh` fails**, for example because it isn't installed or the remote isn't on GitHub, skip GitHub issues and say which checks couldn't run. The "Not done", "Dependencies merged" and "Not taken" checks below need `gh` for local tickets too, so list the local tickets and ask the user which have merged and which have an open PR. Use their answers in step 2, as [dependencies.md](dependencies.md) does for a dependency.
 
 ## 2. Decide which are ready
 
 A ticket is **ready** when all of these hold:
 
-- **Not done.** A local ticket is done when a merged PR's body has its `Ticket:` line. An issue is done when it's closed.
+- **Not done.** A local ticket is done when a merged PR's body has its `Ticket:` line, checked the same way as a file-ticket dependency in [dependencies.md](dependencies.md). An issue is done when it's closed.
 - **Dependencies merged.** Every ticket under "Depends on" has merged, checked with [dependencies.md](dependencies.md).
-- **Not taken.** No open PR covers it: `gh pr list --state open --json number,body` finds no `Ticket: <path>` or `Closes #<n>` line for it. No worktree in `git worktree list` has an evidence log, `.artifacts/<slug>/evidence.md`, whose `Ticket:` line names it.
+- **Not taken.** No open PR covers it: `gh pr list --state open --limit 200 --json number,body` finds no `Ticket: <path>` or `Closes #<n>` line for it. No worktree in `git worktree list` covers it: its branch isn't `<type>/<slug>` with the slug `/isolate` would give this ticket, and its evidence log, `.artifacts/<slug>/evidence.md`, has no `Ticket:` line naming it. A worktree `/isolate` created whose plan is still waiting for approval has the branch but no log yet.
 - **Owned by an agent.** A ticket with `**Owner:** Human` needs a person. List it as needing a person and never pick it.
 
-Blocked tickets are the ones that aren't done or owned by a person but fail "Dependencies merged" or "Not taken". Note what blocks each one.
+Blocked tickets are not done, are owned by an agent, and fail "Dependencies merged" or "Not taken". Note what blocks each one.
+
+Group the tickets by the spec their `**Spec:**` line names. If tickets that aren't done come from more than one spec, list each spec with its count of ready tickets and ask the user which one to work on.
 
 ## 3. Pick and confirm
 
