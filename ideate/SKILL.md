@@ -34,7 +34,7 @@ Ask exactly one question per turn, then wait. Never batch questions.
 
 **Show progress.** Start every question message with a progress line: one filled block per phase reached, the phase number out of 7, and its name in plain words. The names are Size, Why, What it does, Limits, Details, How to build and Summary. For example, a question in phase 3 starts with `▰▰▰▱▱▱▱ 3/7 · What it does`.
 
-**Describe first, then options.** In phases 2 to 4, ask open questions with nothing to pick from: the user's own words carry intent your options can't. From phase 5 on, once you know why they want it, a decision with nameable choices gets the choices, what each trades off, and your pick.
+**Recommend an answer to every question.** End each question with your recommended answer and its reason in one line, based on what you know about the user and the project. In phases 2 to 4 the answer is theirs: give it as `My guess`, from what they've said and what you found, and ask them to correct it or say it in their own words. From phase 5 on, a decision with nameable choices gets the choices, what each trades off, and your pick.
 
 ```
 ▰▰▱▱▱▱▱ 2/7 · Why
@@ -42,6 +42,8 @@ Ask exactly one question per turn, then wait. Never batch questions.
 ❓ **<title>**: <one question>
 
 - <what the answer changes in the build, in one short line>
+
+➡️ My guess: <the answer you expect, and why in one line>. Correct me, or say it in your own words.
 ```
 
 ```
@@ -118,7 +120,8 @@ Nothing gets built until the user approves the idea brief. Saving the approved b
 
 | Thought | Reality |
 |---|---|
-| "I'll offer a few options to get them started" | Options steer. Until you know why, ask them to describe it. |
+| "I'll leave the question open" | Give your recommendation, or in phases 2 to 4 your guess. A bare question leaves all the work to the user. |
+| "They didn't object to my guess, so it's their answer" | A guess is a proposal. It goes in as theirs only when they confirm it. |
 | "I'll ask two quick questions together" | One question per turn. |
 | "I'll fill in a sensible default" | Fine, but say it out loud. A default they never heard is one they couldn't reject. |
 | "This phase doesn't apply to this idea" | Every idea goes through every phase. Make it short, don't skip it. |
