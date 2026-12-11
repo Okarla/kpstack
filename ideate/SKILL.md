@@ -7,7 +7,7 @@ Interview the user until you both understand the idea the same way. You build wh
 
 ## In your own words
 
-Before the first question, restate in your own words what you think the user's goals are and what problem they're trying to solve, as a few short bullets, one per goal or problem. Then ask what's wrong or missing, and fix your understanding before you ask about scope. Do it again before writing the brief, so any drift during the interview gets caught before it's written down.
+Before the first question, restate in your own words what you think the user's goals are and what problem they're trying to solve, as a few short bullets, one per goal or problem. Then ask what's wrong or missing, with no guess of your own, and fix your understanding before you ask about scope. Do it again before writing the brief, so any drift during the interview gets caught before it's written down.
 
 ## The phases
 
@@ -67,7 +67,7 @@ Ask exactly one question per turn, then wait. Never batch questions.
 
 ## Play it back
 
-At the end of each phase, list what you now understand of it as short bullets, one per point, then ask what's wrong or missing before starting the next phase. Only what they said goes in as theirs; anything you filled in goes in as your proposal, with your reason.
+At the end of each phase, list what you now understand of it as short bullets, one per point, then ask what's wrong or missing, with no guess of your own, before starting the next phase. Only what they said goes in as theirs; anything you filled in goes in as your proposal, with your reason.
 
 ## The idea brief
 
