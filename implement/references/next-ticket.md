@@ -17,12 +17,17 @@ A ticket is **ready** when all of these hold:
 
 - **Not done.** A local ticket is done when a merged PR's body has its `Ticket:` line, checked the same way as a file-ticket dependency in [dependencies.md](dependencies.md). An issue is done when it's closed.
 - **Dependencies merged.** Every ticket under "Depends on" has merged, checked with [dependencies.md](dependencies.md).
-- **Not taken.** No open PR covers it: `gh pr list --state open --limit 200 --json number,body` finds no `Ticket: <path>` or `Closes #<n>` line for it. No worktree in `git worktree list` covers it: its branch isn't `<type>/<slug>` with the slug `/isolate` would give this ticket, and its evidence log, `.artifacts/<slug>/evidence.md`, has no `Ticket:` line naming it. A worktree `/isolate` created whose plan is still waiting for approval has the branch but no log yet.
-- **Owned by an agent.** A ticket with `**Owner:** Human` needs a person. List it as needing a person and never pick it.
+- **Not taken.** No open PR covers it: `gh pr list --state open --limit 200 --json number,body` finds no `Ticket: <path>` or `Closes #<n>` line for it. If exactly 200 PRs come back, say the list may be cut off. No worktree in `git worktree list` covers it:
+  - its evidence log, `.artifacts/<slug>/evidence.md`, has no `Ticket:` line naming it
+  - for a local ticket, its branch, whatever its type, isn't `<type>/<slug>` or `<type>/<slug>-N`, where `<slug>` is the file name without `NN-`
+  - for an issue, its branch name doesn't share the key words of the issue title, since `/isolate` shortens the title by judgment
+
+  A worktree `/isolate` created whose plan is still waiting for approval has its branch but no log yet. When such a worktree might cover the ticket and you can't tell, list it and ask the user.
+- **Owned by an agent.** A ticket with `**Owner:** Human` needs a person. List it as needing a person and never pick it. A ticket with no `**Owner:**` line counts as owned by an agent.
 
 Blocked tickets are not done, are owned by an agent, and fail "Dependencies merged" or "Not taken". Note what blocks each one.
 
-Group the tickets by the spec their `**Spec:**` line names. If tickets that aren't done come from more than one spec, list each spec with its count of ready tickets and ask the user which one to work on.
+Group the tickets by the spec their `**Spec:**` line names. If tickets that aren't done come from more than one spec, list each spec with its count of ready tickets and ask the user which one to work on. Then continue with that spec's tickets only.
 
 ## 3. Pick and confirm
 

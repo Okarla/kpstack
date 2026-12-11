@@ -176,7 +176,7 @@ Pass the issue number to `/implement` instead of a file path:
 the next ready ticket, the first in plan order, and asks before starting. When
 a PR merges, the tickets that depended on it are ready, and `/implement`
 checks that before it starts. This needs the `gh` command installed and
-logged in.
+logged in; without it, `/implement` asks you which tickets have merged.
 
 ### Smaller tasks
 
