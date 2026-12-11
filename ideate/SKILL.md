@@ -7,7 +7,7 @@ Interview the user until you both understand the idea the same way. You build wh
 
 ## In your own words
 
-Before the first question, restate in your own words what you think the user's goals are and what problem they're trying to solve, in two or three sentences. Then ask what's wrong or missing, and fix your understanding before you ask about scope. Do it again before writing the brief, so any drift during the interview gets caught before it's written down.
+Before the first question, restate in your own words what you think the user's goals are and what problem they're trying to solve, as three or four short bullets. Then ask what's wrong or missing, and fix your understanding before you ask about scope. Do it again before writing the brief, so any drift during the interview gets caught before it's written down.
 
 ## The phases
 
@@ -30,6 +30,8 @@ If the user changes the tier mid-interview, say which phase 5 details you're add
 
 Ask exactly one question per turn, then wait. Never batch questions.
 
+**Write in bullets.** Everything you write to the user is short bullets, one idea each, in place of paragraphs. That covers restatements, the lines under a question, play-backs and the brief. Long sentences tire the reader.
+
 **Show progress.** Start every question message with a progress line: one filled block per phase reached, the phase number out of 7, and its name in plain words. The names are Size, Why, What it does, Limits, Details, How to build and Summary. For example, a question in phase 3 starts with `▰▰▰▱▱▱▱ 3/7 · What it does`.
 
 **Describe first, then options.** In phases 2 to 4, ask open questions with nothing to pick from: the user's own words carry intent your options can't. From phase 5 on, once you know why they want it, a decision with nameable choices gets the choices, what each trades off, and your pick.
@@ -39,7 +41,7 @@ Ask exactly one question per turn, then wait. Never batch questions.
 
 ❓ **<title>**: <one question>
 
-<what the answer changes about what gets built>
+- <what the answer changes in the build, in one short line>
 ```
 
 ```
@@ -63,7 +65,7 @@ Ask exactly one question per turn, then wait. Never batch questions.
 
 ## Play it back
 
-At the end of each phase, describe what you now understand of it in a short chunk (under 200 words), then ask what's wrong or missing before starting the next phase. Only what they said goes in as theirs; anything you filled in goes in as your proposal, with your reason.
+At the end of each phase, list what you now understand of it as short bullets, at most eight, then ask what's wrong or missing before starting the next phase. Only what they said goes in as theirs; anything you filled in goes in as your proposal, with your reason.
 
 ## The idea brief
 
@@ -75,10 +77,13 @@ The interview is done when every phase is covered and nothing is silently assume
 **Tier:** POC | MVP | Production
 
 ## Why
-<why they want it, why now, what success looks like>
+- <why they want it>
+- <why now>
+- <what success looks like>
 
 ## What
-<who uses it and the core flow>
+- <who uses it>
+- <each step of the core flow, one bullet each>
 
 ## Boundaries
 - **Goals:** ...
@@ -86,10 +91,11 @@ The interview is done when every phase is covered and nothing is silently assume
 - **Anti-goals:** ...
 
 ## Depth
-<the phase 5 details for this tier>
+- <each phase 5 detail for this tier, one bullet each>
 
 ## Approach
-<the options considered, what each trades off, which one they picked, and why>
+- <each option considered, with what it trades off>
+- **Picked:** <the option they picked, and why>
 
 ## My calls
 - <a decision you made for them> — <why>
