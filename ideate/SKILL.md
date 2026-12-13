@@ -11,18 +11,18 @@ Before the first question, restate in your own words what you think the user's g
 
 ## The phases
 
-Every idea goes through the same phases, in this order. The name after "shown as" is what the user sees in the progress line. A phase can be short, but never skip one. The tier (phase 1) sets how deep phase 5 goes.
+Every idea goes through the same phases, in this order. A phase can be short, but never skip one. The tier (phase 1) sets how deep phase 5 goes.
 
-1. **Scope** (shown as Size). Is this a POC, an MVP, or production? This question starts with fixed choices.
-2. **Why** (shown as Why). Why they want it, why now, and what success looks like to them.
-3. **What** (shown as What it does). Who uses it and what they do with it: the core flow, in their words.
-4. **Boundaries** (shown as Limits). Goals, non-goals, and anti-goals: what would make it a failure even if it technically works.
-5. **Depth** (shown as Details). The details the tier calls for:
+1. **Scope.** Is this a POC, an MVP, or production? This question starts with fixed choices.
+2. **Why.** Why they want it, why now, and what success looks like to them.
+3. **What.** Who uses it and what they do with it: the core flow, in their words.
+4. **Boundaries.** Goals, non-goals, and anti-goals: what would make it a failure even if it technically works.
+5. **Depth.** The details the tier calls for:
    - **POC:** the question it must answer, the smallest thing that answers it, what can be faked or hardcoded, the timebox.
    - **MVP:** everything in POC, plus who the first users are, which data must persist, basic auth and privacy.
    - **Production:** everything in MVP, plus scale and performance, security and compliance, reliability and monitoring, rollout and migration, who owns it, cost.
-6. **Approach** (shown as How to build). In a message of its own, lay out the two or three real ways to build it, each concrete enough to picture, with what it trades off. Drop any that work against the why. Recommend one, say why, and let the user pick. If there's genuinely one sensible way, say so and explain why the others don't fit.
-7. **Brief** (shown as Summary). Restate the goals and the problem in your own words, then write the idea brief (below), get it approved, and save it.
+6. **Approach.** In a message of its own, lay out the two or three real ways to build it, each concrete enough to picture, with what it trades off. Drop any that work against the why. Recommend one, say why, and let the user pick. If there's genuinely one sensible way, say so and explain why the others don't fit.
+7. **Brief.** Restate the goals and the problem in your own words, then write the idea brief (below), get it approved, and save it.
 
 If the user changes the tier mid-interview, say which phase 5 details you're adding or dropping. If phase 3 shows the idea is really several independent projects, say so, agree on an order, and run ideation on one at a time.
 
@@ -30,14 +30,14 @@ If the user changes the tier mid-interview, say which phase 5 details you're add
 
 Ask exactly one question per turn, then wait. Never batch questions.
 
-**Write in bullets.** Everything you write to the user is short bullets, one idea each, in place of paragraphs. That covers restatements, the lines under a question, play-backs and the brief. The fixed lines of the templates below stay as they are: the progress line, the question and the recommendation. Long sentences tire the reader.
+**Write in bullets.** Everything you write to the user is short bullets, one idea each, in place of paragraphs. That covers restatements, the lines under a question, play-backs and the brief. The fixed lines of the templates below stay as they are: the progress bar, the question and the recommendation. Long sentences tire the reader.
 
-**Show progress.** Start every message in a phase with a progress line: one filled block per phase reached, the phase number out of 7, and the phase's name as shown in "The phases". A play-back shows the phase it plays back. The opening restatement comes before phase 1 and has none. When an idea splits into several projects, the progress line starts again at 1/7 for each one. For example, a question in phase 3 starts with `▰▰▰▱▱▱▱ 3/7 · What it does`.
+**Show progress.** Start every message from phase 1 on with a progress bar: a line of 30 blocks, `▰` filled and `▱` empty, with no number, name or other text on it. After each reply, start from the last bar you showed. Estimate how many questions are left, counting play-backs. Divide the number of empty blocks by that estimate, round down, and fill that many more, at least one. Replies to play-backs and follow-ups fill it too. Even when more questions come up than you expected, never empty a filled block. Keep the last block empty until the user approves the brief, even if that means showing the same bar twice. The opening restatement comes before phase 1 and has none, but the reply to it fills the first blocks. When an idea splits into several projects, each one gets its own bar, which starts empty on that project's first question. The bar never resets otherwise.
 
 **Recommend an answer to every question.** End each `❓` question with your recommendation and its reason in one line, based on what you know about the user and the project. In phases 2 to 4 the answer is theirs, so `My guess` is how you word the recommendation there. Build it from what they've said and what you found, and ask them to correct it or say it in their own words. Only the user can confirm these answers. Phase 1, and from phase 5 on any decision with nameable choices, gets the choices, what each trades off, and your recommendation. When you ask what's wrong or missing after a restatement or a play-back, give no recommendation, neither a `My guess` nor a `➡️` line. That check exists to catch what you got wrong.
 
 ```
-▰▰▱▱▱▱▱ 2/7 · Why
+▰▰▰▰▰▰▰▰▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱
 
 ❓ **<title>**: <one question>
 
@@ -47,7 +47,7 @@ Ask exactly one question per turn, then wait. Never batch questions.
 ```
 
 ```
-▰▰▰▰▰▱▱ 5/7 · Details
+▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▱▱▱▱▱▱▱▱▱▱▱
 
 ❓ **<title>**: <one question>
 
@@ -61,7 +61,7 @@ Ask exactly one question per turn, then wait. Never batch questions.
 
 **Make each question specific.** Build it on their last answer or on something you found, so it helps them think through a consequence or case they may have missed. If an answer is vague or contradicts an earlier one, follow up before moving on. Within a phase, ask the question whose answer settles the most others first.
 
-**Use their words.** Plain language, matching their vocabulary. Never say process words like "phase" or "frontier" to the user, and never quote this skill. The progress line is the one exception: it shows the names after "shown as" under "The phases".
+**Use their words.** Plain language, matching their vocabulary. Never say process words like "phase" or "frontier" to the user, and never quote this skill.
 
 **Facts are yours, decisions are theirs.** When a question needs a fact from the environment (files, tools, existing code), look it up yourself or dispatch a sub-agent; don't ask the user. While a lookup runs, ask something that doesn't depend on it.
 
@@ -108,7 +108,7 @@ The interview is done when every phase is covered and nothing is silently assume
 
 ## Save the brief
 
-Once the user approves the brief, save it as `docs/ideas/<name>.md` at the repo root, where `<name>` is the idea's name in kebab-case. Create `docs/ideas/` if it doesn't exist. If the file already exists, ask before overwriting it. Write only the brief, from `# Idea brief:` on, exactly as approved and without the progress line. Then tell the user the path.
+Once the user approves the brief, save it as `docs/ideas/<name>.md` at the repo root, where `<name>` is the idea's name in kebab-case. Create `docs/ideas/` if it doesn't exist. If the file already exists, ask before overwriting it. Write only the brief, from `# Idea brief:` on, exactly as approved and without the progress bar. Then show the full bar and tell the user the path.
 
 Then suggest `/to-spec` with the saved brief as its input.
 
