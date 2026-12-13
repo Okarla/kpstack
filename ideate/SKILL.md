@@ -13,16 +13,16 @@ Before the first question, restate in your own words what you think the user's g
 
 Every idea goes through the same phases, in this order. A phase can be short, but never skip one. The tier (phase 1) sets how deep phase 5 goes.
 
-1. **Scope**. Is this a POC, an MVP, or production? This question starts with fixed choices.
-2. **Why**. Why they want it, why now, and what success looks like to them.
-3. **What**. Who uses it and what they do with it: the core flow, in their words.
-4. **Boundaries**. Goals, non-goals, and anti-goals: what would make it a failure even if it technically works.
-5. **Depth**. The details the tier calls for:
+1. **Scope.** Is this a POC, an MVP, or production? This question starts with fixed choices.
+2. **Why.** Why they want it, why now, and what success looks like to them.
+3. **What.** Who uses it and what they do with it: the core flow, in their words.
+4. **Boundaries.** Goals, non-goals, and anti-goals: what would make it a failure even if it technically works.
+5. **Depth.** The details the tier calls for:
    - **POC:** the question it must answer, the smallest thing that answers it, what can be faked or hardcoded, the timebox.
    - **MVP:** everything in POC, plus who the first users are, which data must persist, basic auth and privacy.
    - **Production:** everything in MVP, plus scale and performance, security and compliance, reliability and monitoring, rollout and migration, who owns it, cost.
-6. **Approach**. In a message of its own, lay out the two or three real ways to build it, each concrete enough to picture, with what it trades off. Drop any that work against the why. Recommend one, say why, and let the user pick. If there's genuinely one sensible way, say so and explain why the others don't fit.
-7. **Brief**. Restate the goals and the problem in your own words, then write the idea brief (below), get it approved, and save it.
+6. **Approach.** In a message of its own, lay out the two or three real ways to build it, each concrete enough to picture, with what it trades off. Drop any that work against the why. Recommend one, say why, and let the user pick. If there's genuinely one sensible way, say so and explain why the others don't fit.
+7. **Brief.** Restate the goals and the problem in your own words, then write the idea brief (below), get it approved, and save it.
 
 If the user changes the tier mid-interview, say which phase 5 details you're adding or dropping. If phase 3 shows the idea is really several independent projects, say so, agree on an order, and run ideation on one at a time.
 
@@ -32,7 +32,7 @@ Ask exactly one question per turn, then wait. Never batch questions.
 
 **Write in bullets.** Everything you write to the user is short bullets, one idea each, in place of paragraphs. That covers restatements, the lines under a question, play-backs and the brief. The fixed lines of the templates below stay as they are: the progress bar, the question and the recommendation. Long sentences tire the reader.
 
-**Show progress.** Start every message from phase 1 on with a progress bar: a line of 30 blocks, `▰` filled and `▱` empty, with no number, name or other text on it. The opening restatement comes before phase 1 and has none. When an idea splits into several projects, each one gets a new bar.
+**Show progress.** Start every message from phase 1 on with a progress bar: a line of 30 blocks, `▰` filled and `▱` empty, with no number, name or other text on it. After each reply, estimate how many questions are left, counting play-backs, and fill the empty blocks divided by that number, at least one. Replies to play-backs and follow-ups fill it too. The opening restatement comes before phase 1 and has none. When an idea splits into several projects, each one gets a new bar.
 
 **Recommend an answer to every question.** End each `❓` question with your recommendation and its reason in one line, based on what you know about the user and the project. In phases 2 to 4 the answer is theirs, so `My guess` is how you word the recommendation there. Build it from what they've said and what you found, and ask them to correct it or say it in their own words. Only the user can confirm these answers. Phase 1, and from phase 5 on any decision with nameable choices, gets the choices, what each trades off, and your recommendation. When you ask what's wrong or missing after a restatement or a play-back, give no recommendation, neither a `My guess` nor a `➡️` line. That check exists to catch what you got wrong.
 
